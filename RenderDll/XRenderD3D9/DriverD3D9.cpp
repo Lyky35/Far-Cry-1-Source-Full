@@ -4441,9 +4441,17 @@ ISystem *GetISystem()
   return iSystem;
 }
 
+#if defined(__MINGW32__) || defined(__MINGW64__)
+void InitializeHDRStaticLibraries();
+#endif
+
 extern "C" DLL_EXPORT IRenderer* PackageRenderConstructor(int argc, char* argv[], SCryRenderInterface *sp);
 DLL_EXPORT IRenderer* PackageRenderConstructor(int argc, char* argv[], SCryRenderInterface *sp)
 {
+#if defined(__MINGW32__) || defined(__MINGW64__)
+  // DLL global constructors must not allocate through the Cry memory pool.
+  InitializeHDRStaticLibraries();
+#endif
   gbRgb = false;
 
   iConsole = sp->ipConsole;

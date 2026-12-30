@@ -597,8 +597,10 @@ class __CGlare_GenerateStaticObjects
 {
 public:
 	__CGlare_GenerateStaticObjects() {
+#if !defined(__MINGW32__) && !defined(__MINGW64__)
 		CStarDef::InitializeStaticStarLibs() ;
 		CGlareDef::InitializeStaticGlareLibs() ;
+#endif
 	}
 
 	~__CGlare_GenerateStaticObjects() {
@@ -610,6 +612,16 @@ public:
 } ;
 
 __CGlare_GenerateStaticObjects __CGlare_GenerateStaticObjects::ms_staticObject ;
+
+// MinGW runs translation-unit constructors in link order.  The HDR/glare
+// constructor can therefore allocate before g_CryMemoryManagerHelper has run.
+// Keep that allocation out of DLL initialization and invoke this explicitly
+// from PackageRenderConstructor instead.
+void InitializeHDRStaticLibraries()
+{
+	CStarDef::InitializeStaticStarLibs() ;
+	CGlareDef::InitializeStaticGlareLibs() ;
+}
 
 CGlareDef g_GlareDef;
 
