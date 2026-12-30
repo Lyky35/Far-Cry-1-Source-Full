@@ -762,3 +762,12 @@ void ForceCompilerToGenerateCodeForMatrixTemplates()
 	mtxr.determinant();
 	mtxr.invert();
 }
+
+#if defined(__MINGW32__) || defined(__MINGW64__)
+// GCC does not instantiate these out-of-line member templates merely because
+// ForceCompilerToGenerateCodeForMatrixTemplates calls them.
+template class matrix_tpl<float>;
+template class matrix_tpl<double>;
+template class vectorn_tpl<float>;
+template class vectorn_tpl<double>;
+#endif

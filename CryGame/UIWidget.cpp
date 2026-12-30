@@ -1207,7 +1207,7 @@ int CUIWidget::GetChild(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 
@@ -1251,7 +1251,7 @@ int CUIWidget::SetRect(IFunctionHandler *pH)
 	if ((pH->GetParamCount() == 1) && (pH->GetParamType(1) == svtString))
 	{
 		UIRect pRect;
-		char *szRect;
+		const char *szRect;
 
 		pH->GetParam(1, szRect);
 
@@ -1347,7 +1347,7 @@ int CUIWidget::SetFontName(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pUISystem->GetIScriptSystem(), GetName().c_str(), SetFontName, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pUISystem->GetIScriptSystem(), GetName().c_str(), SetFontName, 1, svtString);
 
-	char *szFontName;
+	const char *szFontName;
 
 	pH->GetParam(1, szFontName);
 
@@ -1370,7 +1370,7 @@ int CUIWidget::SetFontEffect(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pUISystem->GetIScriptSystem(), GetName().c_str(), SetFontEffect, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pUISystem->GetIScriptSystem(), GetName().c_str(), SetFontEffect, 1, svtString);
 
-	char *szFontEffect;
+	const char *szFontEffect;
 
 	pH->GetParam(1, szFontEffect);
 

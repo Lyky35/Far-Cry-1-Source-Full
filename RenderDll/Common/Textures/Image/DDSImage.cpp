@@ -14,6 +14,13 @@
 /* needed for DirectX's DDSURFACEDESC2 structure definition */
 #if !defined(_XBOX) && !defined(PS2) && !defined(LINUX)
 #include <ddraw.h>
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#define FOURCC_DXT1  (MAKEFOURCC('D','X','T','1'))
+#define FOURCC_DXT2  (MAKEFOURCC('D','X','T','2'))
+#define FOURCC_DXT3  (MAKEFOURCC('D','X','T','3'))
+#define FOURCC_DXT4  (MAKEFOURCC('D','X','T','4'))
+#define FOURCC_DXT5  (MAKEFOURCC('D','X','T','5'))
+#endif
 #else
 #define FOURCC_DXT1  (MAKEFOURCC('D','X','T','1'))
 #define FOURCC_DXT2  (MAKEFOURCC('D','X','T','2'))

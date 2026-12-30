@@ -2658,6 +2658,13 @@ void ReadDTXnFile (DWORD count, void *buffer, void * userData)
 
 #if !defined(_XBOX) && !defined(PS2) && !defined(LINUX)
 #include <ddraw.h>
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#define FOURCC_DXT1  (MAKEFOURCC('D','X','T','1'))
+#define FOURCC_DXT2  (MAKEFOURCC('D','X','T','2'))
+#define FOURCC_DXT3  (MAKEFOURCC('D','X','T','3'))
+#define FOURCC_DXT4  (MAKEFOURCC('D','X','T','4'))
+#define FOURCC_DXT5  (MAKEFOURCC('D','X','T','5'))
+#endif
 #else
 
 #define DDSD_CAPS		0x00000001l	// default
@@ -2716,7 +2723,7 @@ byte *CTexMan::ImgConvertDXT_RGBA(byte *dst, STexPic *ti, int DXTSize)
 
   sData = dd;
       
-#if defined(WIN64) || defined(LINUX)
+#if defined(WIN64) || defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__)
 	// NOTE: AMD64 port: implement
 	dd = new byte [ti->m_Width*ti->m_Height*4];
 #else
@@ -2783,7 +2790,7 @@ byte *CTexMan::ImgConvertDXT_RGBA(byte *dst, STexPic *ti, int DXTSize)
   
 byte *CTexMan::ImgConvertRGBA_DXT(byte *dst, STexPic *ti, int& DXTSize, int& nMips, int bits, bool bUseExistingMips)
 {
-#if !defined(PS2) && !defined(WIN64) && !defined(LINUX)
+#if !defined(PS2) && !defined(WIN64) && !defined(LINUX) && !defined(__MINGW32__) && !defined(__MINGW64__)
 	// NOTE: AMD64 port: implement
 
   assert (bits == 24 || bits == 32);

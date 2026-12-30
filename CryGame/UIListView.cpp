@@ -2069,7 +2069,7 @@ int CUIListView::AddColumn(IFunctionHandler *pH)
 	bool					bNumeric = false;
 	bool					bSelectable = true;
 	bool					bImageSort = false;
-	char					*szValue;
+	const char *szValue;
 	
 	if (pH->GetParamCount() > 9)
 	{
@@ -2119,7 +2119,7 @@ int CUIListView::AddColumn(IFunctionHandler *pH)
 	{
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddColumn, 5, svtString);
 
-		char *szColor;
+		const char *szColor;
 
 		pH->GetParam(5, szColor);
 
@@ -2130,7 +2130,7 @@ int CUIListView::AddColumn(IFunctionHandler *pH)
 	{
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddColumn, 4, svtString);
 
-		char *szColor;
+		const char *szColor;
 
 		pH->GetParam(4, szColor);
 
@@ -2220,7 +2220,7 @@ int CUIListView::AddImage(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddImage, 2, svtNumber);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddImage, 3, svtNumber);
 
-	char				*szTexRect = 0;
+	const char *szTexRect = 0;
 	UIListImage	pListImage;
 
 	if (pH->GetParamCount() == 4)
@@ -2280,7 +2280,7 @@ int CUIListView::AddImageList(IFunctionHandler *pH)
 			continue;
 		}
 
-		char *szTexRect = 0;
+		const char *szTexRect = 0;
 
 		pImage->GetAt(4, szTexRect);
 

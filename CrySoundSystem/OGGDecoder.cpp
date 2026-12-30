@@ -22,7 +22,11 @@ COGGDecoder::~COGGDecoder()
 
 void getTicks(int64* pnTime)
 {
-#ifdef WIN64
+#if defined(__MINGW32__) || defined(__MINGW64__)
+	unsigned int low, high;
+	__asm__ volatile("rdtsc" : "=a"(low), "=d"(high));
+	*pnTime = ((int64)high << 32) | low;
+#elif defined(WIN64)
 	*pnTime = __rdtsc();
 #else
 	__asm {

@@ -63,7 +63,7 @@
     if ((pH->GetParamCount() == 1) && (pH->GetParamType(1) == svtString)) \
     { \
 		color4f cColor; \
-		char *szColor; \
+		const char *szColor; \
 		pH->GetParam(1, szColor); \
 		m_pUISystem->RetrieveColor(&cColor, szColor); \
 		varname = cColor; \

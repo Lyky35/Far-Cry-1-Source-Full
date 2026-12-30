@@ -1,6 +1,111 @@
 #include "stdafx.h"
 #include "SSEUtils.h"
 
+#if defined(__MINGW32__) || defined(__MINGW64__)
+// MinGW does not accept MSVC inline assembly or SEH. Keep the scalar
+// equivalents here and leave the optimized implementation below for MSVC.
+namespace cpu
+{
+DWORD g_dwFeatures = 0;
+DWORD g_dwFeaturesEx = 0;
+
+void detect()
+{
+    unsigned eax, ebx, ecx, edx;
+    __asm__ volatile("cpuid"
+        : "=a"(eax), "=b"(ebx), "=c"(ecx), "=d"(edx)
+        : "a"(1) : "cc");
+    g_dwFeatures = edx;
+
+    eax = 0x80000000;
+    __asm__ volatile("cpuid"
+        : "=a"(eax), "=b"(ebx), "=c"(ecx), "=d"(edx)
+        : "a"(eax) : "cc");
+    if (eax >= 0x80000001)
+    {
+        __asm__ volatile("cpuid"
+            : "=a"(eax), "=b"(ebx), "=c"(ecx), "=d"(edx)
+            : "a"(0x80000001) : "cc");
+        g_dwFeaturesEx = edx;
+    }
+}
+
+void logCaps()
+{
+}
+}
+
+void getBBoxSSE(const Matrix44* pBones, unsigned numBones, CryAABB* pBBox)
+{
+    assert(numBones > 0);
+    pBBox->vMin = pBones[0].GetTranslationOLD();
+    pBBox->vMax = pBBox->vMin;
+    for (unsigned i = 1; i < numBones; ++i)
+        pBBox->include(pBones[i].GetTranslationOLD());
+}
+
+void getBBoxSSE(const Matrix44* pBones, const CryBBoxA16* pBoneBBox,
+    unsigned numBones, CryAABB* pBBox)
+{
+    assert(numBones > 0);
+    if (!pBoneBBox)
+    {
+        getBBoxSSE(pBones, numBones, pBBox);
+        return;
+    }
+
+    pBBox->vMin = pBones[0].GetTranslationOLD();
+    pBBox->vMax = pBBox->vMin;
+    for (unsigned bone = 0; bone < numBones; ++bone, ++pBoneBBox)
+    {
+        const Vec3 translation = pBones[bone].GetTranslationOLD();
+        for (int row = 0; row < 3; ++row)
+        {
+            pBBox->include(translation + pBones[bone].GetRow(row) * pBoneBBox->vMin.v[row]);
+            pBBox->include(translation + pBones[bone].GetRow(row) * pBoneBBox->vMax.v[row]);
+        }
+    }
+}
+
+void packVec3d16(void* pData, unsigned nCount)
+{
+    float* pTo = (float*)pData + 3;
+    float* pFrom = (float*)pData + 4;
+    for (unsigned i = 1; i < nCount; ++i)
+    {
+        pTo[0] = pFrom[0];
+        pTo[1] = pFrom[1];
+        pTo[2] = pFrom[2];
+        pTo += 3;
+        pFrom += 4;
+    }
+}
+
+void multMatrix(float* product, const float* m1, const float* m2)
+{
+    for (int row = 0; row < 4; ++row)
+    {
+        const float a0 = m1[row];
+        const float a1 = m1[4 + row];
+        const float a2 = m1[8 + row];
+        const float a3 = m1[12 + row];
+        for (int col = 0; col < 4; ++col)
+        {
+            product[col * 4 + row] = a0 * m2[col * 4]
+                + a1 * m2[4 + col * 4]
+                + a2 * m2[8 + col * 4]
+                + a3 * m2[12 + col * 4];
+        }
+    }
+}
+
+void PIII_Mult00_4x4_4x4(float* src1, float* src2, float* dst)
+{
+    multMatrix(dst, src1, src2);
+}
+
+#else
+
 namespace cpu
 {
 DWORD g_dwFeatures = 0;
@@ -454,3 +559,4 @@ void multMatrix(float *product, const float *m1, const float *m2)
 #endif
 }
 
+#endif

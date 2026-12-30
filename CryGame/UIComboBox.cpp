@@ -1162,7 +1162,7 @@ int CUIComboBox::AddItem(IFunctionHandler *pH)
 
 	wstring	szText = L"";
 	UISkinTexture pTexture;
-	char					*szRect = 0;
+	const char *szRect = 0;
 	color4f	cColor = color4f(0,0,0,0);
 
 	// get the texture first
@@ -1195,7 +1195,7 @@ int CUIComboBox::AddItem(IFunctionHandler *pH)
 	{
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddItem, 4, svtString);
 
-		char *szColor = 0;
+		const char *szColor = 0;
 
 		if (pH->GetParam(4, szColor))
 		{
@@ -1228,7 +1228,7 @@ int CUIComboBox::InsertItem(IFunctionHandler *pH)
 
 	wstring	szText = L"";
 	UISkinTexture pTexture;
-	char					*szRect = 0;
+	const char *szRect = 0;
 	color4f	cColor = color4f(0,0,0,0);
 	int						iPosition;
 
@@ -1262,7 +1262,7 @@ int CUIComboBox::InsertItem(IFunctionHandler *pH)
 	{
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddItem, 5, svtString);
 
-		char *szColor = 0;
+		const char *szColor = 0;
 
 		if (pH->GetParam(5, szColor))
 		{

@@ -12,6 +12,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include <algorithm>
 #pragma warning(disable:4786)
 #include <stdio.h>
 #include <ILog.h>

@@ -498,8 +498,8 @@ int CScriptObjectUI::GetWidget(IFunctionHandler *pH)
 {
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", GetWidget, 1, 2);
 
-	char *szWidgetName = 0;
-	char *szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	CUIScreen *pScreen = 0;
 	CUIWidget *pWidget = 0;
@@ -566,8 +566,8 @@ int CScriptObjectUI::ShowWidget(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", ShowWidget, 1, 2);
 
 	CUIWidget *pWidget = 0;
-	char			*szWidgetName = 0;
-	char			*szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	if (pH->GetParamCount() == 1)
 	{
@@ -622,8 +622,8 @@ int CScriptObjectUI::HideWidget(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", HideWidget, 1, 2);
 
 	CUIWidget *pWidget = 0;
-	char			*szWidgetName = 0;
-	char			*szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	if (pH->GetParamCount() == 1)
 	{
@@ -678,8 +678,8 @@ int CScriptObjectUI::IsWidgetVisible(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", IsWidgetVisible, 1, 2);
 
 	CUIWidget *pWidget = 0;
-	char			*szWidgetName = 0;
-	char			*szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	if (pH->GetParamCount() == 1)
 	{
@@ -734,8 +734,8 @@ int CScriptObjectUI::EnableWidget(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", EnableWidget, 1, 2);
 
 	CUIWidget *pWidget = 0;
-	char			*szWidgetName = 0;
-	char			*szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	if (pH->GetParamCount() == 1)
 	{
@@ -790,8 +790,8 @@ int CScriptObjectUI::DisableWidget(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", DisableWidget, 1, 2);
 
 	CUIWidget *pWidget = 0;
-	char			*szWidgetName = 0;
-	char			*szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	if (pH->GetParamCount() == 1)
 	{
@@ -846,8 +846,8 @@ int CScriptObjectUI::IsWidgetEnabled(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT2(m_pScriptSystem, "UI", IsWidgetEnabled, 1, 2);
 
 	CUIWidget *pWidget = 0;
-	char			*szWidgetName = 0;
-	char			*szScreenName = 0;
+	const char *szWidgetName = 0;
+	const char *szScreenName = 0;
 
 	if (pH->GetParamCount() == 1)
 	{
@@ -909,7 +909,7 @@ int CScriptObjectUI::SendMessage(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szWidget;
+		const char *szWidget;
 
 		pH->GetParam(1, szWidget);
 
@@ -994,7 +994,7 @@ int CScriptObjectUI::SetBackgroundColor(IFunctionHandler *pH)
 	if ((pH->GetParamCount() == 1) && (pH->GetParamType(1) == svtString))
 	{
 		color4f cColor;
-		char *szColor;
+		const char *szColor;
 
 		pH->GetParam(1, szColor);
 
@@ -1131,7 +1131,7 @@ int CScriptObjectUI::SetMouseCursorColor(IFunctionHandler *pH)
 	if ((pH->GetParamCount() == 1) && (pH->GetParamType(1) == svtString))
 	{
 		color4f cColor;
-		char *szColor;
+		const char *szColor;
 
 		pH->GetParam(1, szColor);
 
@@ -1255,7 +1255,7 @@ int CScriptObjectUI::SetGreyedColor(IFunctionHandler *pH)
 	if ((pH->GetParamCount() == 1) && (pH->GetParamType(1) == svtString))
 	{
 		color4f cColor;
-		char *szColor;
+		const char *szColor;
 
 		pH->GetParam(1, szColor);
 
@@ -1311,7 +1311,7 @@ int CScriptObjectUI::CaptureMouse(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szWidget;
+		const char *szWidget;
 
 		pH->GetParam(1, szWidget);
 
@@ -1348,7 +1348,7 @@ int CScriptObjectUI::ExtractRed(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractRed, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractRed, 1, svtString);
 
-	char *szColor;
+	const char *szColor;
 	color4f cColor;
 
 	pH->GetParam(1, szColor);
@@ -1364,7 +1364,7 @@ int CScriptObjectUI::ExtractGreen(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractGreen, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractGreen, 1, svtString);
 
-	char *szColor;
+	const char *szColor;
 	color4f cColor;
 
 	pH->GetParam(1, szColor);
@@ -1380,7 +1380,7 @@ int CScriptObjectUI::ExtractBlue(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractBlue, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractBlue, 1, svtString);
 
-	char *szColor;
+	const char *szColor;
 	color4f cColor;
 
 	pH->GetParam(1, szColor);
@@ -1396,7 +1396,7 @@ int CScriptObjectUI::ExtractAlpha(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractAlpha, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractAlpha, 1, svtString);
 
-	char *szColor;
+	const char *szColor;
 	color4f cColor;
 
 	pH->GetParam(1, szColor);
@@ -1412,7 +1412,7 @@ int CScriptObjectUI::ExtractLeft(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractLeft, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractLeft, 1, svtString);
 
-	char *szRect;
+	const char *szRect;
 	UIRect pRect;
 
 	pH->GetParam(1, szRect);
@@ -1428,7 +1428,7 @@ int CScriptObjectUI::ExtractTop(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractTop, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractTop, 1, svtString);
 
-	char *szRect;
+	const char *szRect;
 	UIRect pRect;
 
 	pH->GetParam(1, szRect);
@@ -1444,7 +1444,7 @@ int CScriptObjectUI::ExtractWidth(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractWidth, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractWidth, 1, svtString);
 
-	char *szRect;
+	const char *szRect;
 	UIRect pRect;
 
 	pH->GetParam(1, szRect);
@@ -1460,7 +1460,7 @@ int CScriptObjectUI::ExtractHeight(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, "UI", ExtractHeight, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", ExtractHeight, 1, svtString);
 
-	char *szRect;
+	const char *szRect;
 	UIRect pRect;
 
 	pH->GetParam(1, szRect);
@@ -1500,7 +1500,7 @@ int CScriptObjectUI::SetTopMostWidget(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szWidgetName;
+		const char *szWidgetName;
 
 		pH->GetParam(1, szWidgetName);
 
@@ -1555,8 +1555,8 @@ int CScriptObjectUI::SetFocus(IFunctionHandler *pH)
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", SetFocus, 1, svtString);
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE2(m_pScriptSystem, "UI", SetFocus, 2, svtString, svtObject);
 
-		char *szWidgetName;
-		char *szScreenName;
+		const char *szWidgetName;
+		const char *szScreenName;
 
 		pH->GetParam(1, szWidgetName);
 
@@ -1616,7 +1616,7 @@ int CScriptObjectUI::SetFocusScreen(IFunctionHandler *pH)
 	{
 		if (pH->GetParamType(1) == svtString)
 		{
-			char *szName;
+			const char *szName;
 
 			pH->GetParam(1, szName);
 
@@ -1721,7 +1721,7 @@ int CScriptObjectUI::CreateObjectFromTable(IFunctionHandler *pH)
 		}
 		else
 		{
-			char *szScreenName = 0;
+			const char *szScreenName = 0;
 
 			pH->GetParam(3, szScreenName);
 
@@ -1732,7 +1732,7 @@ int CScriptObjectUI::CreateObjectFromTable(IFunctionHandler *pH)
 		}
 	}
 
-	char *szName = 0;
+	const char *szName = 0;
 	IScriptObject *pScriptObject = m_pScriptSystem->CreateEmptyObject();
 
 	pH->GetParam(1, szName);
@@ -1756,7 +1756,7 @@ int CScriptObjectUI::CreateScreenFromTable(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", CreateScreenFromTable, 1, svtString);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, "UI", CreateScreenFromTable, 2, svtObject);
 
-	char *szName;
+	const char *szName;
 	IScriptObject *pObject = m_pScriptSystem->CreateEmptyObject();;
 
 	pH->GetParam(1, szName);
@@ -1796,7 +1796,7 @@ int CScriptObjectUI::GetScreen(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 
@@ -1839,7 +1839,7 @@ int CScriptObjectUI::ActivateScreen(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 
@@ -1882,7 +1882,7 @@ int CScriptObjectUI::DeactivateScreen(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 
@@ -1925,7 +1925,7 @@ int CScriptObjectUI::IsScreenActive(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 
@@ -2070,7 +2070,7 @@ int CScriptObjectUI::SetToolTipFontName(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pUISystem->GetIScriptSystem(), "UI", SetToolTipFontName, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pUISystem->GetIScriptSystem(), "UI", SetToolTipFontName, 1, svtString);
 
-	char *szFontName;
+	const char *szFontName;
 
 	pH->GetParam(1, szFontName);
 
@@ -2093,7 +2093,7 @@ int CScriptObjectUI::SetToolTipFontEffect(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pUISystem->GetIScriptSystem(), "UI", SetToolTipFontEffect, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pUISystem->GetIScriptSystem(), "UI", SetToolTipFontEffect, 1, svtString);
 
-	char *szFontEffect;
+	const char *szFontEffect;
 
 	pH->GetParam(1, szFontEffect);
 

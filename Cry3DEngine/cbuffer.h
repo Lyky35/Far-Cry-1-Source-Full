@@ -42,7 +42,7 @@ class CCoverageBuffer
   void ScanLine(int x1, int x2, int y, float & dxdyl, float & dxdyr);
   bool IsQuadVisible(const Point2d & min2d, const Point2d & max2d);
 
-	#if defined(WIN32) && defined(_CPU_X86)
+	#if defined(_MSC_VER) && defined(WIN32) && defined(_CPU_X86)
   inline int fastfround(float f) // note: only positive numbers works correct
   {
     int i;

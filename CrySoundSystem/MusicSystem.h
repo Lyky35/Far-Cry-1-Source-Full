@@ -1,9 +1,9 @@
 #pragma once
 
 #include <vector>
-#include <isound.h>
-#include <itimer.h>
-#include <SmartPtr.h>
+#include <ISound.h>
+#include <ITimer.h>
+#include <smartptr.h>
 #include "MusicPattern.h"
 #include "RandGen.h"
 
@@ -11,6 +11,8 @@
 
 #ifdef TRACE_MUSIC
 #define MTRACE TRACE
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+#define MTRACE(...)
 #else
 #define MTRACE __noop
 #endif

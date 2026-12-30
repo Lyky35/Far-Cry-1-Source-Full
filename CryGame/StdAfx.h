@@ -51,7 +51,7 @@
 #	include "string.h"
 #endif
 
-#if defined(_AMD64_) && !defined(LINUX)
+#if defined(__MINGW32__) || defined(__MINGW64__) || (defined(_AMD64_) && !defined(LINUX))
 #include <io.h>
 #endif
 

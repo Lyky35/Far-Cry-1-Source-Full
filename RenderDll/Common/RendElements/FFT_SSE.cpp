@@ -1,4 +1,11 @@
 #include "RenderPCH.h"
+#include <math.h>
+
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#define FFT_ALIGNED __attribute__((aligned(16)))
+#else
+#define FFT_ALIGNED _declspec(align(16))
+#endif
 
 // Not for AMD64
 #if !defined(WIN64) && !defined(LINUX)
@@ -14,7 +21,7 @@ struct SConstSSE
   float m_fVal3;
 };
 
-_declspec(align(16)) SConstSSE _tabCoef64_1[4][6] =
+FFT_ALIGNED SConstSSE _tabCoef64_1[4][6] =
 {
   {
     {1.000000f, 0.995185f, 0.980785f, 0.956940f},
@@ -50,7 +57,7 @@ _declspec(align(16)) SConstSSE _tabCoef64_1[4][6] =
   }
 };
 
-_declspec(align(16)) SConstSSE _tabCoef64_2[4][6] =
+FFT_ALIGNED SConstSSE _tabCoef64_2[4][6] =
 {
   {
     {1.000000f, 0.923880f, 0.707107f, 0.382683f},
@@ -62,6 +69,44 @@ _declspec(align(16)) SConstSSE _tabCoef64_2[4][6] =
   }
 };
 
+#if defined(__MINGW32__) || defined(__MINGW64__)
+void cradix4c_64(float* ar, float* ai, int nm)
+{
+  const int n = 1 << nm;
+  for (int i = 1, j = 0; i < n; ++i)
+  {
+    int bit = n >> 1;
+    for (; j & bit; bit >>= 1)
+      j ^= bit;
+    j ^= bit;
+    if (i < j)
+    {
+      float t = ar[i]; ar[i] = ar[j]; ar[j] = t;
+      t = ai[i]; ai[i] = ai[j]; ai[j] = t;
+    }
+  }
+  for (int len = 2; len <= n; len <<= 1)
+  {
+    const double angle = -6.28318530717958647692 / len;
+    for (int i = 0; i < n; i += len)
+    {
+      for (int j = 0; j < len / 2; ++j)
+      {
+        const double wr = cos(angle * j);
+        const double wi = sin(angle * j);
+        const int a = i + j;
+        const int b = a + len / 2;
+        const float tr = (float)(ar[b] * wr - ai[b] * wi);
+        const float ti = (float)(ar[b] * wi + ai[b] * wr);
+        ar[b] = ar[a] - tr;
+        ai[b] = ai[a] - ti;
+        ar[a] += tr;
+        ai[a] += ti;
+      }
+    }
+  }
+}
+#else
 void cradix4c_64(float* ar, float* ai, int nm)
 {
   int wdt = OCEANGRID;
@@ -392,6 +437,7 @@ _lEnd3:
     add         esp, 20h
   }
 }
+#endif
 
 void bittabc(int *p, int sn)
 {
@@ -457,7 +503,9 @@ void cbitrevc(float* ar, float* ai, int *p)
 void xcfft1dc(float* ar, float* ai, int *p, int nm)
 {
   cradix4c_64(ar, ai, nm);
+#if !defined(__MINGW32__) && !defined(__MINGW64__)
   cbitrevc(ar, ai, p);
+#endif
 }
 
 void FFTSSE_64(float* ar, float* ai)
@@ -465,7 +513,7 @@ void FFTSSE_64(float* ar, float* ai)
   int i, j;
   const int nm = 6;
 
-  _declspec(align(16)) int p0[OCEANGRID*8];
+  FFT_ALIGNED int p0[OCEANGRID*8];
   coef4r22c(p0, nm);
   for (i=0; i<OCEANGRID; i++)
   {
@@ -474,8 +522,8 @@ void FFTSSE_64(float* ar, float* ai)
 
   coef4r22c(p0, nm);
 
-  _declspec(align(16)) float p1[4][OCEANGRID];
-  _declspec(align(16)) float p2[4][OCEANGRID];
+  FFT_ALIGNED float p1[4][OCEANGRID];
+  FFT_ALIGNED float p2[4][OCEANGRID];
 
   float *src, *dst;
   for (j=0; j<OCEANGRID; j+=4)

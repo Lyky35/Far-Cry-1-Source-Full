@@ -307,7 +307,17 @@ extern "C" void Amd64Skinner(CrySkinAuxInt* pAux, CrySkinVertexAligned* pVertex,
 
 
 void CrySkinFull::skinSSE (const Matrix44* pBones, Vec3dA16* pDest)
-{	
+{
+#if defined(__MINGW32__) || defined(__MINGW64__)
+    // MinGW does not support the MSVC inline assembly below. Use the
+    // existing scalar skinning path and calculate the same bounds.
+    skinAsVec3d16(pBones, pDest);
+    g_BBox.vMin.v = Vec3d(1e6, 1e6, 1e6);
+    g_BBox.vMax.v = Vec3d(-1e6, -1e6, -1e6);
+    for (unsigned i = 0; i < m_numDests; ++i)
+        g_BBox.include(pDest[i].v);
+    return;
+#else
 
 #ifdef DEFINE_PROFILER_FUNCTION
 	DEFINE_PROFILER_FUNCTION();
@@ -511,5 +521,6 @@ void CrySkinFull::skinSSE (const Matrix44* pBones, Vec3dA16* pDest)
 	endLoop:
 		}
 #endif		// _CPU_AMD64
+#endif		// MinGW scalar skinning fallback
 }
 #endif

@@ -1009,7 +1009,7 @@ int CUIStatic::SetLine(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetLine, 1, svtNumber);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetLine, 2, svtString);
 
-	char			*szLine;
+	const char *szLine;
 	int				iLine;
 
 	pH->GetParam(1, iLine);
@@ -1049,7 +1049,7 @@ int CUIStatic::AddLine(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, GetName().c_str(), AddLine, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), AddLine, 1, svtString);
 
-	char			*szLine;
+	const char *szLine;
 	wstring	szWLine;
 
 	pH->GetParam(1, szLine);
@@ -1183,7 +1183,7 @@ int CUIStatic::LoadModel(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, GetName().c_str(), LoadModel, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), LoadModel, 1, svtString);
 
-	char *szModelName;
+	const char *szModelName;
 
 	pH->GetParam(1, szModelName);
 
@@ -1247,7 +1247,7 @@ int CUIStatic::SetAnimation(IFunctionHandler *pH)
 
 	if (m_pModel)
 	{
-		char *szAnimName;
+		const char *szAnimName;
 
 		if (pH->GetParam(1, szAnimName))
 		{
@@ -1265,7 +1265,7 @@ int CUIStatic::SetShaderFloat(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetShaderFloat, 1, svtString);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetShaderFloat, 2, svtNumber);
 
-	char *szShaderName = 0;
+	const char *szShaderName = 0;
 	float fValue = 0.0f;
 
 	pH->GetParam(1, szShaderName);
@@ -1285,7 +1285,7 @@ int CUIStatic::SetShader(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, GetName().c_str(), SetShader, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetShader, 1, svtString);
 
-	char *szShaderName = 0;
+	const char *szShaderName = 0;
 
 	pH->GetParam(1, szShaderName);
 
@@ -1303,7 +1303,7 @@ int CUIStatic::SetSecondShader(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, GetName().c_str(), SetSecondShader, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetSecondShader, 1, svtString);
 
-	char *szShaderName = 0;
+	const char *szShaderName = 0;
 
 	pH->GetParam(1, szShaderName);
 

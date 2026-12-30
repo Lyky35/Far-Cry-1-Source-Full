@@ -416,6 +416,9 @@ bool CEntity::Read(CStream& stm,bool bNoUpdate)
 //			_VERIFY(stm.Read(vPos));
 #if defined(LINUX)
 				_VERIFY(stm.ReadPkd(*(IStreamData*)(&CStreamData_WorldPos(vPos))));
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+				CStreamData_WorldPos posData(vPos);
+				_VERIFY(stm.ReadPkd(posData));
 #else
 				_VERIFY(stm.ReadPkd(CStreamData_WorldPos(vPos)));
 #endif

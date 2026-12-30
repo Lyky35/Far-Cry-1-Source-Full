@@ -1,7 +1,7 @@
 #include "RenderPCH.h"
 #include "RendElement.h"
 #include "CREOcean.h"
-#include "../NvTriStrip/NVTriStrip.h"
+#include "../NvTriStrip/NvTriStrip.h"
 #include "I3dengine.h"
 
 SREOceanStats CREOcean::m_RS;

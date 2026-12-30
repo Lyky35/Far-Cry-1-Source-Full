@@ -93,8 +93,11 @@ typedef void *EVENT_HANDLE;
 #define CPUF_3DNOW 4
 #define CPUF_MMX   8
 
-
-
+#define crymax(a,b) (((a) > (b)) ? (a) : (b))
+#define crymin(a,b) (((a) < (b)) ? (a) : (b))
+#if (defined(__MINGW32__) || defined(__MINGW64__)) && !defined(__noop)
+#define __noop(...)
+#endif
 
 
 
@@ -140,7 +143,7 @@ namespace cry_std
 		// the string gets destructed, which renders the pointer hanging.
 		// to correct this, we avoid self-assignment through pointer
 		if (s.c_str() != this->c_str())
-			assign(s.c_str());
+			this->assign(s.c_str());
 		return *this;
 		}
 		string& operator = (const T* p)
@@ -150,7 +153,7 @@ namespace cry_std
 		// the string gets destructed, which renders the pointer hanging.
 		// to correct this, we avoid self-assignment through pointer
 		if (p != this->c_str())
-			assign(p);
+			this->assign(p);
 		return *this;
 		}
 		string& operator = (const string& s)
@@ -160,15 +163,15 @@ namespace cry_std
 		// the string gets destructed, which renders the pointer hanging.
 		// to correct this, we avoid self-assignment through pointer
 		if (s.c_str() != this->c_str())
-			assign (s.c_str());
+			this->assign (s.c_str());
 		return *this;
 		}
 		void push_back(char c) {(*this) += c;}
 		void clear() {this->resize(0);}
 
-		string& operator += (const Base& s) {append(s);return *this;}
-		string& operator += (char c) {append(1,c); return *this;}
-		string& operator += (const T* p) {append(p);return *this;}
+		string& operator += (const Base& s) {this->append(s);return *this;}
+		string& operator += (char c) {this->append(1,c); return *this;}
+		string& operator += (const T* p) {this->append(p);return *this;}
 	};
 	template <typename T> string<T> operator + (const string<T>& left, const string<T>& right) {return string<T>(left)+=right;}
 	template <typename T> string<T> operator + (const typename string<T>::Base& left, const string<T>& right) {return string<T>(left)+=right;}
@@ -202,7 +205,7 @@ typedef std::wstring wstring;
 #define SIGN_MASK(x) ((intptr_t)(x) >> ((sizeof(size_t)*8)-1))
 
 // macro for structure alignement
-#ifdef LINUX
+#if defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__)
 #define DEFINE_ALIGNED_DATA( type, name, alignment ) type name __attribute__ ((aligned(alignment)));
 #define DEFINE_ALIGNED_DATA_STATIC( type, name, alignment ) static type name __attribute__ ((aligned(alignment)));
 #define DEFINE_ALIGNED_DATA_CONST( type, name, alignment ) const type name __attribute__ ((aligned(alignment)));

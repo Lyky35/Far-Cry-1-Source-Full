@@ -250,7 +250,7 @@ int CUIScreen::GetWidget(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szValue;
+		const char *szValue;
 
 		pH->GetParam(1, szValue);
 
@@ -283,7 +283,7 @@ int CUIScreen::AddWidget(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 
@@ -317,7 +317,7 @@ int CUIScreen::DelWidget(IFunctionHandler *pH)
 
 	if (pH->GetParamType(1) == svtString)
 	{
-		char *szName;
+		const char *szName;
 
 		pH->GetParam(1, szName);
 

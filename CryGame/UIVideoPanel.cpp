@@ -69,7 +69,7 @@ int CUIVideoPanel::InitBink()
 
 		if (!BinkSoundUseWaveOut())
 		{
-			char *szError = BinkGetError();
+			const char *szError = BinkGetError();
 			m_pUISystem->GetISystem()->GetILog()->Log("$4Bink Error$1: %s", szError);
 			m_pUISystem->GetISystem()->GetILog()->Log("  No sound will be played!");
 		}
@@ -85,7 +85,11 @@ int CUIVideoPanel::InitBink()
 int CUIVideoPanel::LoadVideo(const string &szFileName, bool bSound)
 {
 	
-	m_DivX_Active=1; //activate DivX
+#if !defined(NOT_USE_DIVX_SDK)
+	m_DivX_Active=1; //activate DivX when the proprietary decoder is enabled
+#else
+	m_DivX_Active=0;
+#endif
 
 #if !defined(WIN64) && !defined(NOT_USE_BINK_SDK)
 	//check if a BINK-file exists 
@@ -172,7 +176,7 @@ int CUIVideoPanel::LoadVideo(const string &szFileName, bool bSound)
 
 	if (!m_hBink)
 	{
-		char *szError = BinkGetError();
+		const char *szError = BinkGetError();
 
 		OnError(szError);
 
@@ -796,7 +800,7 @@ int CUIVideoPanel::LoadVideo(IFunctionHandler *pH)
 		CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), LoadVideo, 2, svtNumber);
 	}
 	
-	char *pszFileName;
+	const char *pszFileName;
 	int iSound = 0;
 
 	pH->GetParam(1, pszFileName);

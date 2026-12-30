@@ -1,7 +1,7 @@
 #if defined(LINUX)
 	#include "platform.h"
 #else
-	#include "Windows.h"
+	#include <windows.h>
 #endif
 
 void CRTFreeData(void *pData)

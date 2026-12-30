@@ -71,7 +71,7 @@
 #endif
 
 #if !defined(LINUX)
-#include <Windows.h>
+#include <windows.h>
 #endif
 
 #ifdef WIN64

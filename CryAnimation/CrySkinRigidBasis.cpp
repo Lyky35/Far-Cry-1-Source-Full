@@ -123,6 +123,10 @@ void CrySkinRigidBasis::skin (const Matrix44* pBones, SPipTangentsA* pDest)const
 // destination, bones, and the data in this object
 void CrySkinRigidBasis::skinSSE (const Matrix44* pBones, SPipTangentsA* pDest)const
 {
+#if defined(__MINGW32__) || defined(__MINGW64__)
+    skin(pBones, pDest);
+    return;
+#else
 #ifdef DEFINE_PROFILER_FUNCTION
 	DEFINE_PROFILER_FUNCTION();
 #endif
@@ -406,6 +410,7 @@ void CrySkinRigidBasis::skinSSE (const Matrix44* pBones, SPipTangentsA* pDest)co
 	}
 	assert (numBases == size());
 #endif
+#endif		// MinGW scalar skinning fallback
 }
 #endif
 

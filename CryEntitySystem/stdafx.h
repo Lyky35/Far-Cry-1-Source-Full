@@ -192,6 +192,8 @@ _inline void __cdecl __CRYTEKDLL_TRACE(const char *sFormat, ... )
 
 #define TRACE __CRYTEKDLL_TRACE
 
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+#define TRACE(...) ;
 #else
 #define TRACE(str) ;
 #endif

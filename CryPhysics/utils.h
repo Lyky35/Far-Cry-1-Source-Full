@@ -47,6 +47,24 @@ inline int float2int(float x) {
 	return u.ival-imag;
 }
 
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+
+inline int64 GetTicks()
+{
+    unsigned int low, high;
+    __asm__ volatile("rdtsc" : "=a"(low), "=d"(high));
+    return (int64(high) << 32) | low;
+}
+
+const int imag = (23+127)<<23 | 1<<22;
+// Use the same magic-number rounding as the original x87 implementation.
+inline int float2int(float x)
+{
+    floatint u;
+    u.fval = x + fmag;
+    return u.ival - imag;
+}
+
 #else //WIN64
 
 __declspec(naked) inline int64 GetTicks() { 
@@ -227,11 +245,11 @@ int ascii2bin(const unsigned char *pin,int sz, unsigned char *pout);
 
 template<class T> inline T *_align16(T *ptr) { return (T*)(((INT_PTR)ptr-1&~15)+16); }
 #if !defined(LINUX)
-	template<class dtype> bool is_valid(const dtype &op) { return is_valid(op|op); }
-
 	inline bool is_valid(float op) { return op*op>=0 && op*op<1E30f; }
 	inline bool is_valid(int op) { return true; }
 	inline bool is_valid(unsigned int op) { return true; }
+
+	template<class dtype> bool is_valid(const dtype &op) { return is_valid(op|op); }
 #endif
 
 void WritePacked(CStream &stm, int num);

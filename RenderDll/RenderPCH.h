@@ -71,7 +71,7 @@ typedef unsigned char BYTE;
 #include <asm/msr.h>
 #endif
 
-#if defined(_AMD64_) && !defined(LINUX)
+#if (defined(_AMD64_) || defined(__MINGW32__) || defined(__MINGW64__)) && !defined(LINUX)
 #include <io.h>
 #endif
 
@@ -774,11 +774,7 @@ extern "C"
 inline DWORD sCycles()
 {
   uint L;
-#if defined(WIN32) 
-
-#if defined(WIN64)
-L = __rdtsc();
-#else
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WIN64)
   __asm
   {
     xor   eax,eax	          // Required so that VC++ realizes EAX is modified.
@@ -787,17 +783,22 @@ L = __rdtsc();
       mov   [L],eax           // Save low value.
       xor   edx,edx	          // Required so that VC++ realizes EDX is modified.
   }
-#endif
-
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+  uint H;
+  __asm__ volatile("rdtsc" : "=a"(L), "=d"(H));
+#elif defined(WIN64)
+  L = __rdtsc();
 #elif defined(LINUX)
-	rdtscl( L );
+  rdtscl(L);
+#else
+  L = 0;
 #endif
   return L;
 }
 
 inline double sCycles2()
 {
-#if defined(WIN32) && !defined(WIN64)  
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WIN64)
 	uint L,H;
 	__asm
 	{
@@ -809,6 +810,10 @@ inline double sCycles2()
 			mov   [H],edx   // Save high value.
 	}
 	return ((double)L +  4294967296.0 * (double)H);
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+	uint L,H;
+	__asm__ volatile("rdtsc" : "=a"(L), "=d"(H));
+	return ((double)L + 4294967296.0 * (double)H);
 #else
 	return __rdtsc();
 #endif

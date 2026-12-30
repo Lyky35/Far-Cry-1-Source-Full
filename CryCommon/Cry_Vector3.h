@@ -21,6 +21,18 @@
 #include <math.h>
 #include "Cry_Matrix.h"
 template <class F> struct Vec3_tpl;
+// These helpers are defined later in Cry_Math.h, but are used by templates
+// in this header. Declare them before the template definitions for MinGW's
+// two-phase name lookup.
+inline int isneg(double x);
+inline int isneg(float x);
+inline int isneg(int x);
+#ifndef incm3
+inline int incm3(int i);
+#endif
+#ifndef decm3
+inline int decm3(int i);
+#endif
 template <class F> F GetLength(const Vec3_tpl<F>& v);
 template <class F> Vec3_tpl<F> GetNormalized(const Vec3_tpl<F>& v);
 inline f32 Snap_s360(f32 val);

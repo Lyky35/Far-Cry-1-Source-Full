@@ -1,6 +1,41 @@
 #include "stdafx.h"
 #include "QuaternionExponentX87.h"
 
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#include <math.h>
+
+extern "C" void quaternionExponent_x87(const float* pSrc, float* pDst)
+{
+    const float x = pSrc[0], y = pSrc[1], z = pSrc[2];
+    const float d = sqrtf(x*x + y*y + z*z);
+    if (d < 1e-4f)
+    {
+        pDst[0] = 1.0f;
+        pDst[1] = pDst[2] = pDst[3] = 0.0f;
+        return;
+    }
+    const float scale = sinf(d) / d;
+    pDst[0] = cosf(d);
+    pDst[1] = x * scale;
+    pDst[2] = y * scale;
+    pDst[3] = z * scale;
+}
+
+extern "C" void quaternionExponent_x87approx(const float* pSrc, float* pDst)
+{
+    const float x = pSrc[0], y = pSrc[1], z = pSrc[2];
+    const float d2 = x*x + y*y + z*z;
+    const float d4 = d2*d2;
+    const float d6 = d4*d2;
+    const float d8 = d4*d4;
+    const float cosine = 1.0f - d2/2.0f + d4/24.0f - d6/720.0f + d8/40320.0f;
+    const float sine_over_d = 1.0f - d2/6.0f + d4/120.0f - d6/5040.0f + d8/362880.0f;
+    pDst[0] = cosine;
+    pDst[1] = x * sine_over_d;
+    pDst[2] = y * sine_over_d;
+    pDst[3] = z * sine_over_d;
+}
+#else
 #if !defined(LINUX)
 #if defined(_CPU_X86) 
 static const float fEpsilon = 1e-4f;
@@ -164,3 +199,4 @@ extern "C" void quaternionExponent_x87approx(const float* pSrc, float* pDst)
 }
 #endif
 #endif
+#endif		// MinGW scalar quaternion exponent

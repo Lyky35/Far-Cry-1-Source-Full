@@ -284,7 +284,7 @@ int CScriptObjectClient::Say(IFunctionHandler *pH)
 		return pH->EndFunction();
 	}
 
-	char *szParam = 0;
+	const char *szParam = 0;
 	string szText;
 
 	for(int i = 1; i <= iParamCount; i++)
@@ -349,7 +349,7 @@ int CScriptObjectClient::SayTeam(IFunctionHandler *pH)
 		return pH->EndFunctionNull();
 	}
 
-	char *szParam;
+	const char *szParam;
 	string szText;
 
 	for(int i = 1; i <= iParamCount; i++)
@@ -399,7 +399,7 @@ int CScriptObjectClient::SayOne(IFunctionHandler *pH)
 	}
 
 	int iEntityID = -1;
-	char *szEntityName = 0;
+	const char *szEntityName = 0;
 	IEntity *pEntity = 0;
 
 	IXSystem *pXSystem = m_pClient->m_pISystem;
@@ -422,7 +422,7 @@ int CScriptObjectClient::SayOne(IFunctionHandler *pH)
 		return pH->EndFunction();
 	}
 
-	char *szParam;
+	const char *szParam;
 	string szText;
 
 	for(int i = 2; i <= iParamCount; i++)

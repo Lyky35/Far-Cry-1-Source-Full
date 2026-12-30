@@ -11,7 +11,10 @@
 #pragma once
 
 
-#ifdef WIN64
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#include <unordered_map>
+#define hash_map unordered_map
+#elif defined(WIN64)
 // Workaround for Amd64 compiler
 #include <map>
 #define hash_map map

@@ -52,7 +52,7 @@ float CHighMap::GetZApr(float x1, float y1)
   return dDownLandZ;
 }
 
-#if defined(WIN32) && defined (_CPU_X86)
+#if defined(_MSC_VER) && defined(WIN32) && defined(_CPU_X86)
 inline int fastround_positive(float f) // note: only positive numbers works correct
 {
 	int i;

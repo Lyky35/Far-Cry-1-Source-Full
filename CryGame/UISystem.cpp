@@ -3324,10 +3324,10 @@ int CUISystem::InheritParentAttributes(CUIWidget *pWidget, CUIWidget *pParent)
 #define CHECKATTRIBUTE(name, type)			((strcmp(szAttributeName, name) == 0) && (pObject->GetCurrentType() == (type)))
 int CUISystem::RetrieveCommonAttribute(IScriptObject *pObject, CUIWidget *pWidget)
 {
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -3610,10 +3610,10 @@ int CUISystem::RetrieveTexRect(float *pTexCoords, INT_PTR iTextureID, char *szTe
 //------------------------------------------------------------------------------------------------- 
 int CUISystem::RetrieveTextAttribute(CUIWidget *pWidget, IScriptObject *pObject, const string &szTextField)
 {
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[256];
 	
-	char					*szValue;
+	const char *szValue;
 	wstring	szWValue;
 
 	pObject->GetCurrentKey(szKeyName);
@@ -3664,8 +3664,8 @@ int CUISystem::RetrieveTextureAttribute(UISkinTexture *pSkinTexture, IScriptObje
 	char	szOverField[256];
 	char	szDownField[256];
 
-	char	*szValue = 0;
-	char	*szKey = 0;
+	const char *szValue = 0;
+	const char *szKey = 0;
 
 	strcpy(szOverField, "over");
 	strcat(szOverField, szTextureField);
@@ -3717,8 +3717,8 @@ int CUISystem::RetrieveTextureAttribute(UISkinTexture *pSkinTexture, IScriptObje
 //------------------------------------------------------------------------------------------------- 
 int CUISystem::CreateObjectFromTable(CUIWidget **pWidget, CUIWidget *pParent, CUIScreen *pScreen, IScriptObject *pObject, const string &szName)
 {
-	char				*szKeyName;
-	char				*szAttributeValue;
+	const char *szKeyName;
+	const char *szAttributeValue;
 	string szClassName;
 	UIRect			pRect;
 	int					iResult = 0;
@@ -3928,11 +3928,11 @@ int CUISystem::CreateStaticFromTable(CUIStatic **pStatic, CUIWidget *pParent, co
 int CUISystem::SetupStaticFromTable(CUIStatic *pStatic, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4059,11 +4059,11 @@ int CUISystem::CreateButtonFromTable(CUIButton **pButton, CUIWidget *pParent, co
 int CUISystem::SetupButtonFromTable(CUIButton *pButton, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4139,11 +4139,11 @@ int CUISystem::CreateEditBoxFromTable(CUIEditBox **pEditBox, CUIWidget *pParent,
 int CUISystem::SetupEditBoxFromTable(CUIEditBox *pEditBox, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4267,11 +4267,11 @@ int CUISystem::CreateScrollBarFromTable(CUIScrollBar **pScrollBar, CUIWidget *pP
 int CUISystem::SetupScrollBarFromTable(CUIScrollBar *pScrollBar, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4357,11 +4357,11 @@ int CUISystem::CreateListViewFromTable(CUIListView **pListView, CUIWidget *pPare
 int CUISystem::SetupListViewFromTable(CUIListView *pListView, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4463,11 +4463,11 @@ int CUISystem::CreateCheckBoxFromTable(CUICheckBox **pCheckBox, CUIWidget *pPare
 int CUISystem::SetupCheckBoxFromTable(CUICheckBox *pCheckBox, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4551,11 +4551,11 @@ int CUISystem::CreateComboBoxFromTable(CUIComboBox **pComboBox, CUIWidget *pPare
 int CUISystem::SetupComboBoxFromTable(CUIComboBox *pComboBox, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4658,11 +4658,11 @@ int CUISystem::CreateVideoPanelFromTable(CUIVideoPanel **pVideoPanel, CUIWidget 
 int CUISystem::SetupVideoPanelFromTable(CUIVideoPanel *pVideoPanel, IScriptObject *pObject)
 {
 	// get the specific attributes
-	char	*szKeyName;
+	const char *szKeyName;
 	char	szAttributeName[128];
 
 	// to hold the values
-	char	*szValue;
+	const char *szValue;
 	float	fValue;
 	int		iValue;
 
@@ -4758,7 +4758,7 @@ int CUISystem::CreateScreenFromTable(CUIScreen **pScreen, const string &szName, 
 		return 0;
 	}
 
-	char *szKeyName;
+	const char *szKeyName;
 
 	pObject->BeginIteration();
 
@@ -4844,7 +4844,7 @@ int CUISystem::ConvertToWString(wstring &szWString, const char *szString)
 //------------------------------------------------------------------------------------------------- 
 int CUISystem::ConvertToWString(wstring &szWString, IFunctionHandler *pH, int iParam)
 {
-	char *szString;
+	const char *szString;
 	char szValue[32];
 
 	if (!pH->GetParam(iParam, szString))
@@ -5016,7 +5016,7 @@ int CUISystem::StripControlCodes(string &szOutString, const string &szString)
 {
 	szOutString.clear();
 
-	char *pChar = (char *)szString.c_str();
+	const char *pChar = (char *)szString.c_str();
 
 	while (*pChar)
 	{

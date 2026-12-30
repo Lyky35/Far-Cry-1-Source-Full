@@ -436,7 +436,7 @@ int CUIEditBox::PasteFromClipboard()
 	}
 	else
 	{
-		char *pString = (char *)pGlobal;
+		const char *pString = (char *)pGlobal;
 		wchar_t pWString[2048];
 		wchar_t *p = pWString;
 
@@ -1367,7 +1367,7 @@ int CUIEditBox::SetAllow(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, GetName().c_str(), SetAllow, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetAllow, 1, svtString);
 
-	char *szAllow = 0;
+	const char *szAllow = 0;
 
 	if (pH->GetParam(1, szAllow))
 	{
@@ -1383,7 +1383,7 @@ int CUIEditBox::SetDisallow(IFunctionHandler *pH)
 	CHECK_SCRIPT_FUNCTION_PARAMCOUNT(m_pScriptSystem, GetName().c_str(), SetDisallow, 1);
 	CHECK_SCRIPT_FUNCTION_PARAMTYPE(m_pScriptSystem, GetName().c_str(), SetDisallow, 1, svtString);
 
-	char *szDisallow = 0;
+	const char *szDisallow = 0;
 
 	if (pH->GetParam(1, szDisallow))
 	{

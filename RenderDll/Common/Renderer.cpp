@@ -13,7 +13,7 @@
 
 #include "RenderPCH.h"
 
-#include "shadow_renderer.h"
+#include "Shadow_Renderer.h"
 #include "IStatObj.h"
 #include "I3dengine.h"
 #include <CREPolyMesh.h>
@@ -3574,7 +3574,7 @@ bool CRenderer::EF_UpdateDLight(CDLight *dl)
 
 
       Matrix44 m=ViewMatrix(Angs*gf_DEGTORAD);
-      m=GetTranslationMat(le->m_LightOffset)*m;
+      m=Matrix44::GetTranslationMat(le->m_LightOffset)*m;
 
 
       dl->m_Origin[0] = dl->m_BaseOrigin[0] + m[3][0];
@@ -3658,7 +3658,7 @@ bool CRenderer::EF_UpdateDLight(CDLight *dl)
     
     //translate the vertex relative to the light position
 
-    dl->m_TextureMatrix = GetTranslationMat(-dl->m_Origin) * dl->m_TextureMatrix;      
+    dl->m_TextureMatrix = Matrix44::GetTranslationMat(-dl->m_Origin) * dl->m_TextureMatrix;      
 
 
   }
@@ -4166,7 +4166,7 @@ extern  byte *sData;
 
 bool CRenderer::DXTDecompress(byte *srcData,byte *dstData,int nWidth,int nHeight,ETEX_Format eSrcTF, bool bUseHW, int nDstBytesPerPix)
 {
-#if !defined(WIN64) && !defined(NULL_RENDERER)
+#if !defined(WIN64) && !defined(NULL_RENDERER) && !defined(__MINGW32__) && !defined(__MINGW64__)
   if (nDstBytesPerPix != 3 && nDstBytesPerPix != 4)
     return false;
 
@@ -4268,7 +4268,7 @@ bool CRenderer::DXTCompress( byte *raw_data,int nWidth,int nHeight,ETEX_Format e
     return false;
   }
 
-#if !defined(WIN64) && !defined(NULL_RENDERER)
+#if !defined(WIN64) && !defined(NULL_RENDERER) && !defined(__MINGW32__) && !defined(__MINGW64__)
   // NOTE: AMD64 port: implement
   if (!bUseHW)
   {

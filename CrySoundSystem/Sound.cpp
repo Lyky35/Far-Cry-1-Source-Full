@@ -18,10 +18,10 @@
 #include <CrySizer.h>
 #include <Cry_Camera.h>
 #include "SoundSystem.h"
-#include <ICOnsole.h>
+#include <IConsole.h>
 #include <ISystem.h>
 #include <ITimer.h>
-#include <I3dEngine.h> //needed to check if the listener is in indoor or outdoor
+#include <I3DEngine.h> //needed to check if the listener is in indoor or outdoor
 
 #pragma warning(disable:4003)	// warning C4003: not enough actual parameters for macro 'CHECK_LOADED'
  
@@ -29,7 +29,7 @@
 
 //////////////////////////////////////////////////////////////////////////
 
-#define CHECK_LOADED(_func, _retval)	if (!m_pSound->Loaded()) { TRACE("%s(%d) Warning: %s called without a sound (%s) being fully loaded !", __FILE__, __LINE__, #_func, GetName()); return _retval; }
+#define CHECK_LOADED(_func, ...)	if (!m_pSound->Loaded()) { TRACE("%s(%d) Warning: %s called without a sound (%s) being fully loaded !", __FILE__, __LINE__, #_func, GetName()); return __VA_ARGS__; }
 
 int CSound::m_PlayingChannels = 0;
 
@@ -909,7 +909,7 @@ void CSound::SetPitch(int nValue)
 	int iReScaledValue;
 	// Scale from 0 - 1000 to FMOD range
 	iReScaledValue = (int)((float)nValue / 1000.0f * (float)m_pSound->GetBaseFreq());
-	iReScaledValue = __max(iReScaledValue, 100);
+	iReScaledValue = crymax(iReScaledValue, 100);
 	// channel = The channel number/handle to change the frequency for. CS_ALL can also be used (see remarks).
     // freq = The frequency to set. Valid ranges are from 100 to 705600.
 	if ((m_nChannel>=0) && (m_pSound->GetType()==btSAMPLE))

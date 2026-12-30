@@ -13,7 +13,7 @@ extern "C"
 #if defined(LINUX)
 	#define _stdcall
 #else
-	#include "Windows.h"
+	#include "windows.h"
 #endif
 
 typedef enum
