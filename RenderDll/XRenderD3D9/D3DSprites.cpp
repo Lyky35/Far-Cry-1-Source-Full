@@ -9,9 +9,9 @@
 #include <IStatObj.h>
 #include <I3DEngine.h>
 #include <IEntityRenderState.h>
-#include "../Cry3DEngine/Terrain.h"
-#include "../Cry3DEngine/StatObj.h"
-#include "../Cry3DEngine/ObjMan.h"
+#include <terrain.h>
+#include <StatObj.h>
+#include <ObjMan.h>
 
 void WriteTGA(byte *dat, int wdt, int hgt, char *name);
 

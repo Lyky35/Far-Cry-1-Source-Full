@@ -2355,6 +2355,7 @@ bool HDR_RenderStar()
   D3DXVECTOR4 avSampleWeights[16];
 
   int i, d, p, s; // Loop variables
+  int nBitPlanes;
 
   LPDIRECT3DSURFACE9 pSurfStar0 = GetSurfaceTP(tm->m_Text_HDRStarMaps[0][0]);
   if(!pSurfStar0)
@@ -2378,7 +2379,7 @@ bool HDR_RenderStar()
   const CStarDef& starDef = g_GlareDef.m_starDef;
   const float fTanFoV = atanf(D3DX_PI/8) ;
   const D3DXVECTOR4 vWhite( 1.0f, 1.0f, 1.0f, 1.0f );
-  static const s_maxPasses = 3 ;
+  static const int s_maxPasses = 3 ;
   static const int nSamples = 8 ;
   static D3DXVECTOR4 s_aaColor[s_maxPasses][8] ;
   static const D3DXCOLOR s_colorWhite(0.63f, 0.63f, 0.63f, 0.0f) ;
@@ -2564,7 +2565,7 @@ bool HDR_RenderStar()
   pSurfDest[0] = apSurfStar[0][0];
   pSurfDest[1] = apSurfStar[0][1];
 
-  int nBitPlanes = (rd->m_bDeviceSupportsMRT) ? 2 : 1;
+  nBitPlanes = (rd->m_bDeviceSupportsMRT) ? 2 : 1;
 
   for (int iBitPlane=0; iBitPlane<nBitPlanes; iBitPlane++)
   {

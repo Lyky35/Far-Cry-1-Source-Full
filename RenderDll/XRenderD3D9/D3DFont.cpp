@@ -3,7 +3,7 @@
 
 //=========================================================================================
 
-#include "../CryFont/FBitmap.h"
+#include <FBitmap.h>
 
 bool CD3D9Renderer::FontUpdateTexture(int nTexId, int X, int Y, int USize, int VSize, byte *pData)
 {

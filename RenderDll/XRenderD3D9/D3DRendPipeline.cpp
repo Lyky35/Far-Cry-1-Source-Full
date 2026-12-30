@@ -10,7 +10,7 @@
 #include "RenderPCH.h"
 #include "DriverD3D9.h"
 #include <ICryAnimation.h>
-#include "../common/shadow_renderer.h"
+#include "../Common/Shadow_Renderer.h"
 #include "D3DCGPShader.h"
 #include "D3DCGVProgram.h"
 #include "I3dengine.h"
@@ -1018,7 +1018,7 @@ void CD3D9Renderer::EF_SetCameraInfo()
   m_RP.m_ObjFlags = FOB_TRANS_MASK;
 }
 
-_declspec(align(16)) static Matrix44 sIdentityMatrix(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1); 
+D3D9_ALIGN16 static Matrix44 sIdentityMatrix(1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1);
 
 // Get inverted matrix of the object matrix
 // All matrices are 16 bytes alligned to speedup matrix calculations using SSE instructions
@@ -3581,7 +3581,7 @@ void CD3D9Renderer::EF_ApplyMatrixOps(TArray<SMatrixTransform>* MatrixOps, bool 
   }
 }
 
-#include "../Common/NvTriStrip/NVTriStrip.h"
+#include "../Common/NvTriStrip/NvTriStrip.h"
 
 // Commit changed states to the hardware before drawing
 bool CD3D9Renderer::EF_PreDraw(SShaderPass *sl, bool bSetVertexDecl)
@@ -8086,7 +8086,7 @@ void CD3D9Renderer::EF_PrintProfileInfo()
     double timeC33 = 0;
     double time3DN = 0;
     double timeSSE = 0;
-    _declspec(align(16)) Matrix m, mOut;
+    D3D9_ALIGN16 Matrix m, mOut;
     m = m_cam.GetMatrix();
     m_RP.m_pCurObject = m_RP.m_VisObjects[0];
     Matrix33 m31;

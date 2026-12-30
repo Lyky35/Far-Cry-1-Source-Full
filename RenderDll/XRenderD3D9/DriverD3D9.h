@@ -33,6 +33,14 @@ The DXRenderer interface Class
 #include <dxerr9.h>
 #endif
 
+#if defined(__MINGW32__) || defined(__MINGW64__)
+// MinGW's D3DX headers provide D3DXMATRIX but omit the aligned MSVC alias.
+typedef D3DXMATRIX D3DXMATRIXA16;
+#define D3D9_ALIGN16 __attribute__((aligned(16)))
+#else
+#define D3D9_ALIGN16 _declspec(align(16))
+#endif
+
 //=======================================================================
 
 #if defined(WIN32) && !defined(WIN64)
