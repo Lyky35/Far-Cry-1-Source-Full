@@ -132,7 +132,7 @@ IsAMD64()
 {
 #if defined(LINUX32)
 	return false;
-#else
+#elif defined(_MSC_VER)
 	_asm
 	{
 		// make sure cpuid is available
@@ -156,6 +156,8 @@ IsAMD64()
 		and eax, 0x00000001		// mask out bit for proper return value
 QUIT:
 	}
+#else
+	return false;
 #endif
 }
 #endif // WIN32

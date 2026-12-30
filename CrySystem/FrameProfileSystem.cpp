@@ -89,7 +89,7 @@ void CFrameProfilerTimer::GetTicks(int64* pnTime)
 
 #ifdef WIN64
 	*pnTime = __rdtsc();
-#elif defined(_CPU_X86)
+#elif defined(_CPU_X86) && defined(_MSC_VER)
 	__asm {
 		mov ebx, pnTime
 			rdtsc

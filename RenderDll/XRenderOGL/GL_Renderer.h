@@ -36,7 +36,7 @@ The GLRenderer interface Class
 #undef GL_EXT
 #undef GL_PROC
 
-#include "cg\cgGL.h"
+#include "cg/cgGL.h"
 
 class PBuffer;
 class CPBuffer;

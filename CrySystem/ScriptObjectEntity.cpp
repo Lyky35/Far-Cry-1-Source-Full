@@ -23,7 +23,7 @@
 //#include "XPuppetProxy.h"
 //#include "XVehicleProxy.h"
 //#include "XObjectProxy.h"
-#include "i3dengine.h"
+#include "I3DEngine.h"
 //#include "TeamMgr.h"
 //#include "XPlayer.h"
 
@@ -1040,7 +1040,7 @@ int CScriptObjectEntity::AttachObjectToBone(IFunctionHandler *pH)
 {
 	//CHECK_PARAMETERS(2); can be 2 or 3 or 4 params.
 
-	char *boneName;
+	const char *boneName;
 	int slot;
 	bool bMultipleAttachments = false;
 	bool bUseZOffset = false;
@@ -1074,7 +1074,7 @@ int CScriptObjectEntity::DetachObjectToBone(IFunctionHandler *pH)
 {
 	//CHECK_PARAMETERS(1); Can be 1 or 2 params.
 
-	char *boneName;
+	const char *boneName;
 	pH->GetParam(1,boneName);
 
 	int BAD_HANDLER = -1;
@@ -1101,7 +1101,7 @@ int CScriptObjectEntity::AttachToBone(IFunctionHandler *pH)
 {
 	CHECK_PARAMETERS(2);
 
-	char *boneName;
+	const char *boneName;
 	int nID;
 	_SmartScriptObject pObj(m_pScriptSystem,true);
 	pH->GetParam(1,*pObj);

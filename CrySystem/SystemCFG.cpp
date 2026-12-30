@@ -17,7 +17,7 @@
 #include "XConsole.h"
 #include <IGame.h>
 #include <IScriptSystem.h>
-#include "SystemCfg.h" 
+#include "SystemCFG.h"
 #if defined(LINUX)
 #include "ILog.h"
 #endif
@@ -167,7 +167,7 @@ void CSystemConfiguration::ParseSystemConfig()
 			string::size_type posEq( strLine.find( "=", 0 ) );
 			if (string::npos!=posEq)
 			{
-#if defined(LINUX)	
+#if defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__)
 				string s( strLine, 0, posEq );
 				string strKey( RemoveWhiteSpaces(s) );
 #else

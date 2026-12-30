@@ -40,7 +40,7 @@ inline DWORD sCycles()
 */
 inline double sCycles2()
 {
-#if defined(WIN32) && !defined(WIN64)  
+#if defined(WIN32) && !defined(WIN64) && defined(_MSC_VER)
 	uint L,H;
   __asm
   {
@@ -52,6 +52,10 @@ inline double sCycles2()
     mov   [H],edx   // Save high value.
   }
   return ((double)L +  4294967296.0 * (double)H);
+#elif defined(__MINGW32__) || defined(__MINGW64__)
+  uint L,H;
+  __asm__ volatile("rdtsc" : "=a"(L), "=d"(H));
+  return ((double)L + 4294967296.0 * (double)H);
 #else
   return __rdtsc();
 #endif
@@ -146,7 +150,7 @@ static unsigned long __stdcall DetectProcessor( void *arg )
   SCpu  *p = (SCpu *) arg;
   float     test_val[4] = { 1.f, 1.f, 1.f, 1.f };
 
-#if (!defined(WIN64) && !defined(LINUX))
+#if defined(_MSC_VER) && !defined(WIN64) && !defined(LINUX)
   __asm
   {
     /*
@@ -400,7 +404,7 @@ end_fpu_type:
 
   if( features_edx & SERIAL_FLAG )
   {
-#if (defined(WIN64) || defined (LINUX))
+#if (defined(WIN64) || defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__))
 		serial_number[0] = serial_number[1] = serial_number[2] = 0;
 #else
     /* read serial number */

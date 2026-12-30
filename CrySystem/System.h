@@ -32,9 +32,7 @@
 
 #include "DownloadManager.h"
 
-#if defined(LINUX)
-	#include "CryLibrary.h"
-#endif
+#include "CryLibrary.h"
 
 #ifdef WIN32
 #include <Tlhelp32.h>

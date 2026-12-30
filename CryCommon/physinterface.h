@@ -71,7 +71,11 @@ public:
 	}
 
 	#ifdef _WIN32
+	#if defined(__MINGW32__) || defined(__MINGW64__)
+	__attribute__((noinline))
+	#else
 	_declspec(noinline) //changed by ivo
+	#endif
 	#endif
 	void GrowBuf(int sz) {
 		int prevsz = m_nSize; char *prevbuf = m_pBuf;

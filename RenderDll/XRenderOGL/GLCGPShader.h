@@ -10,7 +10,7 @@
 #ifndef __GLCGPSHADER_H__
 #define __GLCGPSHADER_H__
 
-#include "cg\cgGL.h"
+#include "cg/cgGL.h"
 #include "nvparse/nvparse.h"
 
 #define CG_FP_CACHE_VER    3.4

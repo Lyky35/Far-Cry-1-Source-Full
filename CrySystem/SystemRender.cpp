@@ -32,7 +32,7 @@
 #include "CrySizerStats.h"
 #include "CrySizerImpl.h"
 
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 #include "luadebugger/luadbginterface.h"
 #include "luadebugger/LuaDbg.h"
 #endif
@@ -883,7 +883,7 @@ void CSystem::UpdateLoadingScreen()
 {
 	if (!m_bEditor)
 	{
-		if (GetIRenderer()->EF_Query(EFQ_RecurseLevel) <= 0)
+		if ((int)GetIRenderer()->EF_Query(EFQ_RecurseLevel) <= 0)
 		{
 			RenderBegin();
 			GetIConsole()->Draw();

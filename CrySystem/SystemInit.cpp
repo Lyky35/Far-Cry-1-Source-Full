@@ -41,14 +41,14 @@
 #include "ScriptSink.h"
 #include "Font.h"
 #include "Log.h"
-#include "XML\Xml.h"
+#include "XML/xml.h"
 #include "DataProbe.h"
 #include "ApplicationHelper.h"				// CApplicationHelper
 
 #define  PROFILE_WITH_VTUNE
 
 //////////////////////////////////////////////////////////////////////////
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 #include "luadebugger/luadbginterface.h"
 #include "luadebugger/LuaDbg.h"
 extern HMODULE gDLLHandle;
@@ -1507,7 +1507,7 @@ void CSystem::CreateSystemVars()
 //////////////////////////////////////////////////////////////////////////
 void CSystem::InitScriptDebugger()
 {
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 	if(sys_script_debugger->GetIVal()!=0)
 	{
 		m_pLuaDebugger = new CLUADbg;

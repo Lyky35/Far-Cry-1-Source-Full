@@ -298,7 +298,7 @@ int CScriptObjectSystem::FrameProfiler(IFunctionHandler *pH)
 {
     bool on = false;
     bool display = true;
-    char *prefix = "";
+    const char *prefix = "";
 	if(pH->GetParamCount()>0)
 	{
 		pH->GetParam(1, on);
@@ -393,7 +393,7 @@ int CScriptObjectSystem::ExecuteCommand(IFunctionHandler *pH)
 {
 	CHECK_PARAMETERS(1);
 
-	char *szCmd;
+	const char *szCmd;
 
 	if (pH->GetParam(1, szCmd))
 	{
@@ -1545,10 +1545,10 @@ int CScriptObjectSystem::DrawTriStrip(IFunctionHandler *pH)
 			if(vtxs->GetCurrent(vtx))
 			{
 				v[nvtxs].z=0;
-				v[nvtxs].c[0]=unsigned char(r*0xFF);
-				v[nvtxs].c[1]=unsigned char(g*0xFF);
-				v[nvtxs].c[2]=unsigned char(b*0xFF);
-				v[nvtxs].c[3]=unsigned char(a*0xFF);
+				v[nvtxs].c[0]=static_cast<unsigned char>(r*0xFF);
+				v[nvtxs].c[1]=static_cast<unsigned char>(g*0xFF);
+				v[nvtxs].c[2]=static_cast<unsigned char>(b*0xFF);
+				v[nvtxs].c[3]=static_cast<unsigned char>(a*0xFF);
 				vtx->GetValue("x",v[nvtxs].x);
 				vtx->GetValue("y",v[nvtxs].y);
 				vtx->GetValue("u",v[nvtxs].u);
@@ -2476,7 +2476,7 @@ int CScriptObjectSystem::Break(IFunctionHandler *pH)
 
 int CScriptObjectSystem::DumpCommandsVars(IFunctionHandler *pH)
 {
-	char *arg = "";
+	const char *arg = "";
 	if(pH->GetParamCount()>0) pH->GetParam(1,arg);
 	m_pSystem->GetIConsole()->DumpCommandsVars(arg);
 	return pH->EndFunction();
@@ -2626,7 +2626,7 @@ int CScriptObjectSystem::BrowseURL(IFunctionHandler *pH)
 {
 	CHECK_PARAMETERS(1);
 
-	char *szURL;
+	const char *szURL;
 	pH->GetParam(1, szURL);
 
 	// for security reasons, check if it really a url

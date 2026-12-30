@@ -28,6 +28,7 @@
     #define NOT_USE_BINK_SDK
     #define NOT_USE_DIVX_SDK
     #define NOT_USE_ASE_SDK
+    #define NOT_USE_LUA_DEBUGGER
 #endif
 
 #if defined(LINUX)

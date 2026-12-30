@@ -33,7 +33,7 @@
 #include "DebugCallStack.h"
 #endif
 
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 #include "luadebugger/luadbginterface.h"
 #include "luadebugger/LuaDbg.h"
 #endif

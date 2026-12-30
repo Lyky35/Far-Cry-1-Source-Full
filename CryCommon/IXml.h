@@ -25,7 +25,7 @@
 #include <set>
 
 #ifdef  _AFX
-#include "Util\GuidUtil.h"
+#include "Util/GuidUtil.h"
 #endif //_AFX
 
 /**

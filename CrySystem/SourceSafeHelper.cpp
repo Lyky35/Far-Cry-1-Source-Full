@@ -2,7 +2,7 @@
 #include "SourceSafeHelper.h"
 
 
-#if defined(WIN32) && !defined(WIN64)			// windows specific implementation
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WIN64)			// windows specific implementation
 
 #include <objbase.h>
 #include <comdef.h>
@@ -27,11 +27,11 @@ bool _GetSSFileInfo( const char *inszSourceSafePath, const char *inszSSProject, 
 	outszName[0]=0;outszComment[0]=0;outszDate[0]=0;
 
 
-#if !(defined(WIN32) && !defined(WIN64))			// non windows specific implementation
+#if !(defined(_MSC_VER) && defined(WIN32) && !defined(WIN64))			// non windows specific implementation
 	return false;		// this plattform is not supporting SourceSafeInfo
 #endif	// WIN32
 
-#if defined(WIN32) && !defined(WIN64)			// windows specific implementation
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WIN64)			// windows specific implementation
 
 
 	char sSSFilePath[_MAX_PATH];		// max SS path size (_MAX_PATH might be not right here)

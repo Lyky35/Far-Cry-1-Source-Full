@@ -48,7 +48,7 @@
 #include "CrySizerImpl.h"
 #include "DownloadManager.h"
 
-#include "XML\Xml.h"
+#include "XML/xml.h"
 #include "DataProbe.h"
 #include "ApplicationHelper.h"			// CApplicationHelper
 
@@ -80,9 +80,11 @@ CMTSafeHeap* g_pSmallHeap;
 
 #define DLL_GAME_ENTRANCE_FUNCTION	"CreateGameInstance"
 
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 #include "luadebugger/luadbginterface.h"
 #include "luadebugger/LuaDbg.h"
+#endif
+#ifdef WIN32
 extern HMODULE gDLLHandle;
 #endif
 
@@ -317,7 +319,7 @@ WIN_HMODULE CSystem::LoadDLL( const char *dllName,bool bQuitIfNotFound)
 //////////////////////////////////////////////////////////////////////////
 void CSystem::ShowDebugger(const char *pszSourceFile, int iLine, const char *pszReason)
 {
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 	if (m_bInDevMode)
 	{	
 		if (GetLuaDebugger() != NULL)
@@ -489,7 +491,7 @@ void CSystem::ShutDown(bool bRelaunch)
 	SAFE_RELEASE(m_sys_StreamCallbackTimeBudget);
 	SAFE_RELEASE(m_sys_StreamCompressionMask);
 
-#ifdef WIN32
+#if defined(WIN32) && !defined(NOT_USE_LUA_DEBUGGER)
 	if (m_pLuaDebugger)
 	{
 		delete m_pLuaDebugger;

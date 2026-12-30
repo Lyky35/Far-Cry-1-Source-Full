@@ -29,6 +29,7 @@ typedef void *EVENT_HANDLE;
 #endif
 
 #if defined(__MINGW32__) || defined(__MINGW64__)
+#include <tchar.h>
 #define DEBUG_BREAK __builtin_trap()
 #elif defined(WIN32) || defined(WIN64)
 #define DEBUG_BREAK _asm { int 3 }
