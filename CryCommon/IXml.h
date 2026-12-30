@@ -80,6 +80,9 @@ private:
 public:
   XmlNodeRef() : p(NULL) {}
 	XmlNodeRef( int Null ) : p(NULL) {}
+#if defined(__MINGW64__)
+	XmlNodeRef( typeof(__null) Null ) : p(NULL) {}
+#endif
   XmlNodeRef( IXmlNode* p_ );
   XmlNodeRef( const XmlNodeRef &p_ );
 	//explicit XmlNodeRef( const char *tag,IXmlNode *node );
@@ -337,5 +340,24 @@ inline bool operator == ( int null,const XmlNodeRef &p1 )	{
 inline bool operator != ( int null,const XmlNodeRef &p1 )	{
 	return p1.p != 0;
 }
+
+#if defined(__MINGW64__)
+inline bool operator == ( const XmlNodeRef &p1, typeof(__null) )
+{
+	return !(bool)p1;
+}
+inline bool operator != ( const XmlNodeRef &p1, typeof(__null) )
+{
+	return (bool)p1;
+}
+inline bool operator == ( typeof(__null), const XmlNodeRef &p1 )
+{
+	return !(bool)p1;
+}
+inline bool operator != ( typeof(__null), const XmlNodeRef &p1 )
+{
+	return (bool)p1;
+}
+#endif
 
 #endif // __ixml_h__

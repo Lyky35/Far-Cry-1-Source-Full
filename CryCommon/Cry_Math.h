@@ -83,7 +83,8 @@ const real sqrt3	= (real)1.7320508075688772935274463415059;
 //-------------------------------------------
 //-- the portability functions for AMD64
 //-------------------------------------------
-#if defined(WIN64) &&  defined(_CPU_AMD64) && !defined(LINUX)
+#if defined(WIN64) && defined(_CPU_AMD64) && !defined(LINUX) && \
+    !defined(__MINGW32__) && !defined(__MINGW64__)
 #define ILINE __forceinline
 
 extern "C" void fastsincosf(float x, float * sincosfx);

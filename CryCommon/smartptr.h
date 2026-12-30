@@ -9,7 +9,7 @@ private:
   _I* p;
 public:
   _smart_ptr() : p(NULL) {}
-#if defined(LINUX64)
+#if defined(LINUX64) || defined(__MINGW64__)
 	_smart_ptr(typeof(__null)) : p(NULL) {}
 #endif
 	_smart_ptr(int Null) : p(NULL) {}
@@ -111,30 +111,28 @@ inline bool operator !=(int null, const _smart_ptr<_I> &p1)
 {
 	return (bool)p1;	
 }
-/*
-#if defined(LINUX64)
+#if defined(__MINGW64__)
 template <class _I>
-inline bool operator ==(const _smart_ptr<_I> &p1, typeof(__null))	
+inline bool operator ==(const _smart_ptr<_I> &p1, typeof(__null))
 {
-	return !(bool)p1;	
+	return !(bool)p1;
 }
 template <class _I>
 inline bool operator !=(const _smart_ptr<_I> &p1, typeof(__null))
 {
-	return (bool)p1;	
+	return (bool)p1;
 }
 template <class _I>
 inline bool operator ==(typeof(__null), const _smart_ptr<_I> &p1)
 {
-	return !(bool)p1;	
+	return !(bool)p1;
 }
 template <class _I>
 inline bool operator !=(typeof(__null), const _smart_ptr<_I> &p1)
 {
-	return (bool)p1;	
+	return (bool)p1;
 }
-#endif //LINUX64
-*/
+#endif // MinGW x64
 // reference target for smart pointer
 // implements AddRef() and Release() strategy using reference counter of the specified type
 template <typename Counter> class _reference_target

@@ -1931,7 +1931,7 @@ void CryModelState::RemoveSubmesh(unsigned nSlot)
 
 ICryCharSubmesh* CryModelState::GetSubmesh(unsigned i)
 {
-#if defined(LINUX)
+#if defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__)
 	ICryCharSubmesh* pRes( 0 );
 	if( i < m_arrSubmeshes.size() )
 	{
@@ -1945,7 +1945,7 @@ ICryCharSubmesh* CryModelState::GetSubmesh(unsigned i)
 
 CryModelSubmesh* CryModelState::GetCryModelSubmesh(unsigned i)
 {
-#if defined(LINUX)
+#if defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__)
 	CryModelSubmesh* pRes( 0 );
 	if( i < m_arrSubmeshes.size() )
 	{

@@ -35,6 +35,9 @@ public:
   TSmartPtr( _T* p_ ) : p(p_) { if (p) (p)->AddRef(); }
   TSmartPtr( const TSmartPtr<_T>& p_ ) : p(p_.p) { if (p) (p)->AddRef(); }  // Copy constructor.
   TSmartPtr( int Null ) : p(NULL) {}
+#if defined(__MINGW64__)
+  TSmartPtr( typeof(__null) Null ) : p(NULL) {}
+#endif
   ~TSmartPtr() { if (p) (p)->Release(); }
 
   operator _T*() const { return p; }
@@ -100,6 +103,29 @@ template <class T>
 inline bool operator != ( int null,const TSmartPtr<T> &p1 )	{
 	return (bool)p1;
 }
+
+#if defined(__MINGW64__)
+template <class T>
+inline bool operator == ( const TSmartPtr<T> &p1, typeof(__null) )
+{
+	return !(bool)p1;
+}
+template <class T>
+inline bool operator != ( const TSmartPtr<T> &p1, typeof(__null) )
+{
+	return (bool)p1;
+}
+template <class T>
+inline bool operator == ( typeof(__null), const TSmartPtr<T> &p1 )
+{
+	return !(bool)p1;
+}
+template <class T>
+inline bool operator != ( typeof(__null), const TSmartPtr<T> &p1 )
+{
+	return (bool)p1;
+}
+#endif
 
 /** Use this to define smart pointers of classes.
 		For example:

@@ -795,7 +795,7 @@ void CPlayer::AutoAiming()
 
 						Matrix44 m;
 						m.SetIdentity();
-						m=GetTranslationMat(pEnt->GetPos())*m;
+						m=Matrix44::GetTranslationMat(pEnt->GetPos())*m;
 						m=Matrix44::CreateRotationZYX(-pEnt->GetAngles()*gf_DEGTORAD)*m; //NOTE: angles in radians and negated 
 						Center=m.TransformPointOLD(Center);
 					}
@@ -5771,7 +5771,7 @@ bool	CPlayer::GoStand(bool ignoreSpam)
 			// when calculating BBox
 			GetEntity()->SetFlags( ETY_FLAG_CALCBBOX_ZROTATE );
 
-#if defined(LINUX64)
+#if defined(LINUX64) || defined(__MINGW64__)
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, 0);
 #else
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, NULL);
@@ -5830,7 +5830,7 @@ bool	CPlayer::GoStealth( )
 			GetEntity()->SetFlags( ETY_FLAG_CALCBBOX_ZROTATE );
 
 			m_Running = false;
-#if defined(LINUX64)
+#if defined(LINUX64) || defined(__MINGW64__)
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, 0);
 #else
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, NULL);
@@ -5885,7 +5885,7 @@ bool	CPlayer::GoCrouch( )
 			GetEntity()->SetFlags( ETY_FLAG_CALCBBOX_ZROTATE );
 
 			m_Running = false;
-#if defined(LINUX64)
+#if defined(LINUX64) || defined(__MINGW64__)
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, 0);
 #else
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, NULL);
@@ -5952,7 +5952,7 @@ bool	CPlayer::GoProne( )
 		GetEntity()->ClearFlags( ETY_FLAG_CALCBBOX_ZROTATE );
 
 		m_Running = false;
-#if defined(LINUX64)
+#if defined(LINUX64) || defined(__MINGW64__)
 		m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, 0);
 #else
 		m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, NULL);
@@ -6007,7 +6007,7 @@ bool	CPlayer::GoSwim( )
 			GetEntity()->SetFlags( ETY_FLAG_CALCBBOX_ZROTATE );
 
 			m_Running = false;
-#if defined(LINUX64)
+#if defined(LINUX64) || defined(__MINGW64__)
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, 0);
 #else
 			m_pEntity->SendScriptEvent(ScriptEvent_StanceChange, NULL);
