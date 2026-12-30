@@ -21,6 +21,10 @@
 
 #include "TArray.h"
 #include "platform.h"
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#include <xmmintrin.h>
+#endif
+//========================================================================================
 //========================================================================================
 
 extern int g_CpuFlags;
@@ -57,7 +61,7 @@ inline float Ffabs(float x) { return fabsf(x); }
 #endif
 
 //////////////////////////////////////////////////////////////////////////
-#if defined(_CPU_X86) && !defined(LINUX)
+#if defined(_MSC_VER) && defined(_CPU_X86) && !defined(LINUX)
 inline int fastftol_positive(float f)
 {
   int i;
@@ -71,7 +75,7 @@ inline int fastftol_positive (float x) { return (int)x; }
 #endif
 
 
-#if defined(_CPU_X86) && !defined(LINUX)
+#if defined(_MSC_VER) && defined(_CPU_X86) && !defined(LINUX)
 ILINE int __fastcall FtoI(float  x)
 {
   int	   t;
@@ -321,7 +325,7 @@ inline float cryISqrtf(float fVal)
   fVal = (1.5f - (fVal * 0.5f) * *n2 * *n2) * *n2;
   return fVal;
 }
-#if defined _CPU_X86 && !defined(LINUX)
+#if defined(_MSC_VER) && defined _CPU_X86 && !defined(LINUX)
 // ***************************************************************************
 inline void cryPrecacheSSE(const void *src, int nbytes)
 {
@@ -391,12 +395,14 @@ endLabel:
 
 inline void cryPrefetchNTSSE(const void *src)
 {
-#if defined(WIN32) && !defined(WIN64) && !defined(LINUX)
-	_asm
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WIN64) && !defined(LINUX)
+		_asm
   {
     mov esi, src
     prefetchnta [ESI] // Prefetch non-temporal
   }
+#else
+  _mm_prefetch((const char *)src, _MM_HINT_NTA);
 #endif
 }
 
@@ -404,12 +410,14 @@ inline void cryPrefetchNTSSE(const void *src)
 
 ILINE void cryPrefetchT0SSE(const void *src)
 {
-#if defined(WIN32) && !defined(WIN64)
+#if defined(_MSC_VER) && defined(WIN32) && !defined(WIN64)
   _asm
   {
     mov esi, src
     prefetchT0 [ESI] // Prefetch
   }
+#else
+    _mm_prefetch((const char *)src, _MM_HINT_T0);
 #endif
 
 #if defined(WIN64) &&  defined(_CPU_AMD64) && !defined(LINUX)
@@ -452,7 +460,7 @@ ILINE void cryPrefetchT0SSE(const void *src)
 // getting maximum read bandwidth, especially in DDR memory systems.
 
 
-#if defined _CPU_X86 && !defined(LINUX)
+#if defined(_MSC_VER) && defined _CPU_X86 && !defined(LINUX)
 // Inline assembly syntax for use with Visual C++
 inline void cryMemcpy( void* Dst, const void* Src, int Count )
 {
@@ -2468,7 +2476,7 @@ ILINE void cryMemcpy( void* Dst, const void* Src, INT n, int nFlags )
 
 inline void mathTransformVec3fN(float *pOut, float *pIn, float *matrix, int nV, int OptFlags)
 {
-#if defined _CPU_X86 && !defined(LINUX)
+#if defined(_MSC_VER) && defined _CPU_X86 && !defined(LINUX)
 	// TODO: AMD64 port: NEED TO IMPLEMENT!!!
 	int i;
   if (OptFlags & CPUF_3DNOW)
@@ -2504,7 +2512,7 @@ inline void mathTransformVec3fN(float *pOut, float *pIn, float *matrix, int nV, 
 
 inline void mathTransformVec3f(float *pOut, float *pIn, float *matrix, int nV, int OptFlags)
 {
-#if defined(_CPU_X86) && !defined(LINUX)
+#if defined(_MSC_VER) && defined(_CPU_X86) && !defined(LINUX)
 	int i;
 	// TODO: AMD64 port: NEED TO IMPLEMENT!!!
   if (OptFlags & CPUF_3DNOW)
@@ -2540,7 +2548,7 @@ inline void mathTransformVec3f(float *pOut, float *pIn, float *matrix, int nV, i
 
 inline void mathMatrixInverse(float *pOut, float *pIn, int OptFlags)
 {
-#if defined(_CPU_X86) && !defined(LINUX)
+#if defined(_MSC_VER) && defined(_CPU_X86) && !defined(LINUX)
 	// TODO: AMD64 port: NEED TO IMPLEMENT!!!
   if (OptFlags & CPUF_3DNOW)
     invertMatrixf_3DNow(pOut, pIn);
@@ -2554,7 +2562,7 @@ inline void mathMatrixInverse(float *pOut, float *pIn, int OptFlags)
 
 inline void mathMatrixMultiply(float *pOut, float *pM1, float *pM2, int OptFlags)
 {
-#if defined _CPU_X86 && !defined(LINUX)
+#if defined(_MSC_VER) && defined _CPU_X86 && !defined(LINUX)
   if (OptFlags & CPUF_3DNOW)
     multMatrixf_3DNow(pOut, pM1, pM2);
   else
@@ -2567,7 +2575,7 @@ inline void mathMatrixMultiply(float *pOut, float *pM1, float *pM2, int OptFlags
 
 inline void mathMatrixTranspose(float *pOut, float *pIn, int OptFlags)
 {
-#if defined _CPU_X86 && !defined(LINUX)
+#if defined(_MSC_VER) && defined _CPU_X86 && !defined(LINUX)
 	// TODO: AMD64 port: NEED TO IMPLEMENT!!!
   if (OptFlags & CPUF_3DNOW)
     transposeMatrixf_3DNow(pOut, pIn);

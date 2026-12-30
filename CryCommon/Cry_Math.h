@@ -166,9 +166,9 @@ ILINE float cry_powf(float x, float y) {return powf(x,y);}
 
 
 //-------------------------------------------
-//-- the portability functions for LINUX
+//-- portable math for Linux and MinGW
 //-------------------------------------------
-#if defined(LINUX)
+#if defined(LINUX) || defined(__MINGW32__) || defined(__MINGW64__)
 #define ILINE inline
 
 ILINE void cry_sincosf (float angle, float* pCosSin) { 	pCosSin[0] = (float)cos(angle);	pCosSin[1] = (float)sin(angle); 	}

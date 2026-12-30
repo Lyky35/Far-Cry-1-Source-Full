@@ -18,6 +18,18 @@
 
 #define GAME_IS_FARCRY
 
+// MinGW builds are standalone: do not require proprietary SDKs.
+// Generic LAN/peer networking remains available; proprietary online services,
+// anti-cheat, video, and server-query integrations are disabled.
+#if defined(__MINGW32__) || defined(__MINGW64__)
+    #define NOT_USE_PUNKBUSTER_SDK
+    #define NOT_USE_UBICOM_SDK
+    #define EXCLUDE_UBICOM_CLIENT_SDK
+    #define NOT_USE_BINK_SDK
+    #define NOT_USE_DIVX_SDK
+    #define NOT_USE_ASE_SDK
+#endif
+
 #if defined(LINUX)
 
 #if defined(LINUX64)

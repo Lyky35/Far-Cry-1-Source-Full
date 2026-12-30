@@ -19,7 +19,12 @@
 
 #include "platform.h"
 #include <math.h>
-#include "Cry_Matrix.h" 
+#include "Cry_Matrix.h"
+template <class F> struct Vec3_tpl;
+template <class F> F GetLength(const Vec3_tpl<F>& v);
+template <class F> Vec3_tpl<F> GetNormalized(const Vec3_tpl<F>& v);
+inline f32 Snap_s360(f32 val);
+inline f32 Snap_s180(f32 val);
 
 enum type_zero { zero };
 enum type_min { MIN };
@@ -329,9 +334,13 @@ typedef Vec3_f64 vectorr;
 typedef Vec3_tpl<int>		vectori;
 
 
+template <>
 inline Vec3_tpl<f32>::Vec3_tpl(type_min) { x=y=z=-3.3E38f; }
+template <>
 inline Vec3_tpl<f32>::Vec3_tpl(type_max) { x=y=z=3.3E38f; }
+template <>
 inline Vec3_tpl<f64>::Vec3_tpl(type_min) { x=y=z=-1.7E308; }
+template <>
 inline Vec3_tpl<f64>::Vec3_tpl(type_max) { x=y=z=1.7E308; }
 
 template<class F> 

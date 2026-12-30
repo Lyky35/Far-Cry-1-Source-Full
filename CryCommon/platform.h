@@ -28,7 +28,9 @@ typedef void *THREAD_HANDLE;
 typedef void *EVENT_HANDLE;
 #endif
 
-#if defined(WIN32) || defined(WIN64)
+#if defined(__MINGW32__) || defined(__MINGW64__)
+#define DEBUG_BREAK __builtin_trap()
+#elif defined(WIN32) || defined(WIN64)
 #define DEBUG_BREAK _asm { int 3 }
 #else
 #define DEBUG_BREAK
