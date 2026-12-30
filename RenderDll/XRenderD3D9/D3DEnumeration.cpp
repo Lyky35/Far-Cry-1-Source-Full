@@ -804,7 +804,9 @@ D3DFORMAT CD3D9Renderer::FindBestDepthFormat(D3DDeviceCombo* pBestDeviceCombo)
 int CD3D9Renderer::FindSuitableDevice(int a, bool bAllowSoft)
 {
   int idc;
-  if (a > m_D3DEnum.m_pAdapterInfoList->Num())
+  if (!m_D3DEnum.m_pAdapterInfoList || m_D3DEnum.m_pAdapterInfoList->Num() == 0)
+    return -1;
+  if (a >= m_D3DEnum.m_pAdapterInfoList->Num())
     a = m_D3DEnum.m_pAdapterInfoList->Num()-1;
   if (a < 0)
     a = 0;

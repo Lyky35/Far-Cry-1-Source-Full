@@ -54,10 +54,10 @@ void CD3D9Renderer::UnSetRes()
   m_bReady  = FALSE;
 
   if( m_pd3dDevice )
-  {
     Cleanup3DEnvironment();
-    SAFE_RELEASE(m_pD3D);
-  }
+  // CreateDevice can fail before returning a device.  Release the Direct3D
+  // object even in that case so a windowed retry does not inherit stale state.
+  SAFE_RELEASE(m_pD3D);
 }
 
 //-----------------------------------------------------------------------------
@@ -638,14 +638,22 @@ bool CD3D9Renderer::SetWindow(int width, int height, bool fullscreen, WIN_HWND h
 
   m_deskwidth =trect.right-trect.left;
   m_deskheight=trect.bottom-trect.top;
+  if (m_deskwidth <= 0)
+    m_deskwidth = GetSystemMetrics(SM_CXSCREEN);
+  if (m_deskheight <= 0)
+    m_deskheight = GetSystemMetrics(SM_CYSCREEN);
 
   DWORD style, exstyle;
   int x, y, wdt, hgt;
 
+  // Keep the renderer dimensions and the client area in sync.  In particular,
+  // do not create a 640x480 window while leaving a zero or tiny D3D back buffer.
   if (width < 640)
     width = 640;
   if (height < 480)
     height = 480;
+  CRenderer::m_width = width;
+  CRenderer::m_height = height;
 
   m_dwWindowStyle = WS_VISIBLE | WS_CAPTION | WS_MINIMIZEBOX | WS_SYSMENU | WS_OVERLAPPED;
 
@@ -664,10 +672,31 @@ bool CD3D9Renderer::SetWindow(int width, int height, bool fullscreen, WIN_HWND h
     style = m_dwWindowStyle;
   }
 
-  x = (GetSystemMetrics(SM_CXFULLSCREEN)-width)/2;
-  y = (GetSystemMetrics(SM_CYFULLSCREEN)-height)/2;
-  wdt = GetSystemMetrics(SM_CXDLGFRAME)*2 + width;
-  hgt = GetSystemMetrics(SM_CYCAPTION) + GetSystemMetrics(SM_CXDLGFRAME)*2 + height;
+  if (fullscreen)
+  {
+    // A fullscreen popup must cover the desktop, not a low-resolution requested
+    // window with window borders added around it.
+    x = 0;
+    y = 0;
+    wdt = m_deskwidth;
+    hgt = m_deskheight;
+  }
+  else
+  {
+    // AdjustWindowRect makes the requested width/height the client area.  The
+    // previous metric-based calculation could produce a different back buffer
+    // size on high-DPI and multi-monitor desktops.
+    RECT windowRect;
+    windowRect.left = 0;
+    windowRect.top = 0;
+    windowRect.right = width;
+    windowRect.bottom = height;
+    AdjustWindowRect(&windowRect, style, FALSE);
+    wdt = windowRect.right - windowRect.left;
+    hgt = windowRect.bottom - windowRect.top;
+    x = (m_deskwidth - wdt) / 2;
+    y = (m_deskheight - hgt) / 2;
+  }
 
   if (!hWnd)
   {
@@ -694,11 +723,19 @@ bool CD3D9Renderer::SetWindow(int width, int height, bool fullscreen, WIN_HWND h
   {
     if (fullscreen)
     {
-      // Hide the cursor
+      // Hide the cursor only while fullscreen is active.
       SetCursor(NULL);
       ShowCursor(FALSE);
     }
-
+    else
+    {
+      SetCursor(LoadCursor(NULL, IDC_ARROW));
+      ShowCursor(TRUE);
+    }
+    ShowWindow(m_hWnd, SW_SHOW);
+    UpdateWindow(m_hWnd);
+    SetForegroundWindow(m_hWnd);
+    SetFocus(m_hWnd);
   }
 
   return true;
@@ -740,11 +777,11 @@ WIN_HWND CD3D9Renderer::Init(int x,int y,int width,int height,unsigned int cbpp,
   }
   fclose(fp);*/
 
-  bool b = false;
-
   m_CVWidth = iConsole->GetCVar("r_Width");
   m_CVHeight = iConsole->GetCVar("r_Height");
-  m_CVFullScreen = iConsole->GetCVar("r_FullScreen");
+  // The console variable is named r_Fullscreen (lower-case s).  The old
+  // r_FullScreen lookup could return NULL and disable runtime mode changes.
+  m_CVFullScreen = iConsole->GetCVar("r_Fullscreen");
   m_CVColorBits = iConsole->GetCVar("r_ColorBits");
 
   iLog->Log ( "Direct3D9 driver is creating...\n");
@@ -772,16 +809,24 @@ WIN_HWND CD3D9Renderer::Init(int x,int y,int width,int height,unsigned int cbpp,
   }
 #endif
 
-  // Save the new dimensions
+  // Save the new dimensions.  SetWindow also enforces the minimum client size.
+  if (width < 640)
+    width = 640;
+  if (height < 480)
+    height = 480;
   CRenderer::m_width  = width;
   CRenderer::m_height = height;
   CRenderer::m_cbpp   = cbpp;
   CRenderer::m_zbpp   = zbpp;
   CRenderer::m_sbpp   = sbits;
   m_bFullScreen       = fullscreen;
+  bool bRetried = false;
   while (true)
   {
-    if (!SetWindow(width, height, fullscreen, Glhwnd))
+    // Use the current mode, not the original fullscreen argument.  Otherwise a
+    // fullscreen failure retries with another fullscreen window and can fail
+    // again before the windowed fallback is ever created.
+    if (!SetWindow(CRenderer::m_width, CRenderer::m_height, m_bFullScreen, Glhwnd))
     {
       ShutDown();
       return 0;
@@ -790,11 +835,27 @@ WIN_HWND CD3D9Renderer::Init(int x,int y,int width,int height,unsigned int cbpp,
     if (SetRes())
       break;
     ShutDown(true);
-    if (b)
+    if (bRetried || !m_bFullScreen || Glhwnd)
       return 0;
-    m_bFullScreen ? m_bFullScreen = 0 : m_bFullScreen = 1;
-    b = 1;
+
+    // A failed fullscreen device is not a reason to crash: retry once in a
+    // normal windowed mode and keep the cursor/window style consistent.
+    bRetried = true;
+    m_bFullScreen = false;
+    if (m_CVFullScreen)
+      m_CVFullScreen->Set(0);
   }
+
+  // Persist the actual mode and dimensions selected by the driver.  This also
+  // prevents BeginFrame from immediately requesting the old low resolution.
+  if (m_CVWidth)
+    m_CVWidth->Set(CRenderer::m_width);
+  if (m_CVHeight)
+    m_CVHeight->Set(CRenderer::m_height);
+  if (m_CVFullScreen)
+    m_CVFullScreen->Set(m_bFullScreen ? 1 : 0);
+  if (m_CVColorBits)
+    m_CVColorBits->Set(CRenderer::m_cbpp);
 
   D3DAdapterInfo *pAI = m_D3DSettings.PAdapterInfo();
   D3DADAPTER_IDENTIFIER9 *ai = &pAI->AdapterIdentifier;
@@ -1361,6 +1422,8 @@ HRESULT CD3D9Renderer::Initialize3DEnvironment()
 
   D3DAdapterInfo* pAdapterInfo = m_D3DSettings.PAdapterInfo();
   D3DDeviceInfo* pDeviceInfo = m_D3DSettings.PDeviceInfo();
+  if (!pAdapterInfo || !pDeviceInfo || !m_D3DSettings.PDeviceCombo() || !m_CurrContext)
+    return E_FAIL;
   D3DDISPLAYMODE ModeInfo = m_D3DSettings.DisplayMode();
 
   SetRendParms(&ModeInfo, pDeviceInfo);
@@ -1968,7 +2031,8 @@ bool CD3D9Renderer::SetRes(void)
       return Error("Couldn't build list of D3D devices", hr);
   }
 
-  ChooseDevice();
+  if (!ChooseDevice())
+    return false;
 
   // Initialize the 3D environment for the app
   if( FAILED( hr = Initialize3DEnvironment() ) )

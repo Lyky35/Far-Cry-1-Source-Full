@@ -75,6 +75,15 @@ CD3D9Renderer::CD3D9Renderer()
   m_pD3D              = NULL;
   m_pd3dDevice        = NULL;
   m_hWnd              = NULL;
+  m_CurrContext       = NULL;
+  m_nRecurs           = 0;
+  m_bFullScreen       = false;
+  m_bDeviceObjectsInited = false;
+  m_bDeviceObjectsRestored = false;
+  memset(&m_D3DSettings, 0, sizeof(m_D3DSettings));
+  memset(&m_d3dpp, 0, sizeof(m_d3dpp));
+  memset(&m_rcWindowBounds, 0, sizeof(m_rcWindowBounds));
+  memset(&m_rcWindowClient, 0, sizeof(m_rcWindowClient));
   m_bActive           = FALSE;
   m_bReady            = FALSE;
   m_dwCreateFlags     = 0L;
@@ -294,11 +303,14 @@ bool CD3D9Renderer::ChangeResolution(int nNewWidth, int nNewHeight, int nNewColD
   int nPrevWidth = CRenderer::m_width;
   int nPrevHeight = CRenderer::m_height;
   int nPrevColorDepth = CRenderer::m_cbpp;
+  int nPrevDepthBits = CRenderer::m_zbpp;
+  int nPrevStencilBits = CRenderer::m_sbpp;
   bool bPrevFullScreen = m_bFullScreen;
-  if (nNewWidth < 512)
-    nNewWidth = 512;
-  if (nNewHeight < 300)
-    nNewHeight = 300;
+  CD3DSettings previousSettings = m_D3DSettings;
+  if (nNewWidth < 640)
+    nNewWidth = 640;
+  if (nNewHeight < 480)
+    nNewHeight = 480;
   if (nNewColDepth < 24)
     nNewColDepth = 16;
   else
@@ -322,9 +334,24 @@ bool CD3D9Renderer::ChangeResolution(int nNewWidth, int nNewHeight, int nNewColD
     CRenderer::m_sbpp = 0;
   }
 
-  DeleteContext(m_hWnd);
+  // Keep the existing context and device intact until a replacement device
+  // has been selected successfully.  ChooseDevice can fail for an unsupported
+  // fullscreen mode; continuing would dereference null settings and crash.
+  if (!ChooseDevice())
+  {
+    m_D3DSettings = previousSettings;
+    CRenderer::m_width = nPrevWidth;
+    CRenderer::m_height = nPrevHeight;
+    CRenderer::m_cbpp = nPrevColorDepth;
+    CRenderer::m_zbpp = nPrevDepthBits;
+    CRenderer::m_sbpp = nPrevStencilBits;
+    m_bFullScreen = bPrevFullScreen;
+    return false;
+  }
 
-  ChooseDevice();
+  DeleteContext(m_hWnd);
+  if (!CreateContext(m_hWnd))
+    return false;
 
   D3DAdapterInfo* pAdapterInfo = m_D3DSettings.PAdapterInfo();
   D3DDeviceInfo* pDeviceInfo = m_D3DSettings.PDeviceInfo();
