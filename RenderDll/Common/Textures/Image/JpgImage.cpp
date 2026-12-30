@@ -11,7 +11,7 @@
 #include "CImage.h"
 #include "JpgImage.h"
 
-#if !defined(WIN64) && !defined(LINUX)
+#if !defined(WIN64) && !defined(LINUX) && !defined(USE_LIBJPEG)
 
 #if defined(PS2)
 
@@ -211,7 +211,7 @@ CImageJpgFile::CImageJpgFile (byte* ptr, long filesize) : CImageFile ()
 
 #endif // WIN64
 
-#ifdef WIN64
+#if defined(WIN64) || defined(USE_LIBJPEG)
 
 extern "C"
 {
@@ -381,7 +381,7 @@ CImageJpgFile::CImageJpgFile (byte* ptr, long filesize) : CImageFile () {
 
 void WriteJPG(byte *dat, int wdt, int hgt, char *name)
 {
-#if !defined(PS2) && !defined(WIN64) && !defined(NULL_RENDERER)
+#if !defined(PS2) && !defined(WIN64) && !defined(USE_LIBJPEG) && !defined(NULL_RENDERER)
   JPEG_CORE_PROPERTIES image;
   ZeroMemory( &image, sizeof( JPEG_CORE_PROPERTIES ) );
 
