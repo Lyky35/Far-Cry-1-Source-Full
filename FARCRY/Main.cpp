@@ -530,7 +530,7 @@ string FormatWinError(DWORD dwError)
 static void
 InvokeExternalConfigTool()
 {
-#if defined(WIN32) || defined(WIN64)
+#if (defined(WIN32) || defined(WIN64)) && !defined(__MINGW32__) && !defined(__MINGW64__)
 	try
 	{
 		// build tmp working directory
@@ -628,7 +628,13 @@ bool RunGame(HINSTANCE hInstance,const char *sCmdLine)
 		sip.hInstance = hInstance;
 		sip.hWnd = hWnd;
 		sip.pSystem = g_pISystem;
+#if defined(__MINGW32__) || defined(__MINGW64__)
+		// MinGW standalone builds do not perform the proprietary executable
+		// authentication probe. Generic LAN/peer networking remains available.
+		sip.pCheckFunc = NULL;
+#else
 		sip.pCheckFunc = AuthCheckFunction;
+#endif
 
 		// initialize the system
 		g_pISystem = pfnCreateSystemInterface( sip );

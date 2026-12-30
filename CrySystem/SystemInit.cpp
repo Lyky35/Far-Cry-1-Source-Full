@@ -1374,7 +1374,10 @@ bool CSystem::Init( const SSystemInitParams &params )
 	//////////////////////////////////////////////////////////////////////////
 	// Check loader.
 	//////////////////////////////////////////////////////////////////////////
-#if defined(_DATAPROBE) && !defined(LINUX)
+#if defined(_DATAPROBE) && !defined(LINUX) && !defined(__MINGW32__) && !defined(__MINGW64__)
+	// The original TEA loader probe is an executable-authentication check,
+	// not a game subsystem. MinGW builds use the legally obtained demo assets
+	// directly and must not enter the probe's deliberate crash path.
 	CDataProbe probe;
 	if (!params.pCheckFunc || !probe.CheckLoader( params.pCheckFunc ))
 	{
