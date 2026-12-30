@@ -16,9 +16,6 @@
 #include <process.h>
 #endif
 
-//#define FARCRY_CD_CHECK_RUSSIAN
-#define FARCRY_CD_LABEL _T("FARCRY_1")
-
 //////////////////////////////////////////////////////////////////////////
 // Timur.
 // This is FarCry.exe authentication function, this code is not for public release!!
@@ -164,71 +161,6 @@ void SetMasterCDFolder()
 	GetCurrentDirectory( sizeof(szMasterCDFolder),szMasterCDFolder );
 }
 
-#ifdef FARCRY_CD_CHECK_RUSSIAN
-#include <winioctl.h>
-#include <tchar.h>
-typedef std::basic_string< TCHAR > tstring;
-typedef std::vector< TCHAR > tvector;
-void CheckFarCryCD( HINSTANCE hInstance )
-{
-	bool bRet( false );
-
-	DWORD nBufferSize( GetLogicalDriveStrings( 0, 0 ) );
-	if( 0 < nBufferSize )
-	{
-		// get list of all available logical drives
-		tvector rawDriveLetters( nBufferSize + 1 );
-		GetLogicalDriveStrings( nBufferSize, &rawDriveLetters[ 0 ] );
-
-		// quickly scan all drives
-		tvector::size_type i( 0 );
-		while( true )
-		{
-			// check if current drive is cd/dvd drive
-			if( DRIVE_CDROM == GetDriveType( &rawDriveLetters[ i ] ) )
-			{
-				// get volume name
-				tvector cdVolumeName( MAX_VOLUME_ID_SIZE + 1 );
-				if( FALSE != GetVolumeInformation( &rawDriveLetters[ i ],
-					&cdVolumeName[ 0 ], (DWORD) cdVolumeName.size(), 0, 0, 0, 0, 0 ) )
-				{
-					// check volume name to verify it's Far Cry's game cd/dvd
-					tstring cdVolumeLabel( &cdVolumeName[ 0 ] );
-					if( cdVolumeLabel == FARCRY_CD_LABEL)
-					{
-						// found Far Cry's game cd/dvd, copy information and bail out
-						//szCDPath = &rawDriveLetters[ i ];
-						return;
-					}
-				}
-			}
-
-			// proceed to next drive
-			while( 0 != rawDriveLetters[ i ] )
-			{
-				++i;
-			}
-			++i; // skip null termination of current drive
-
-			// check if we're out of drive letters
-			if( 0 == rawDriveLetters[ i ] )
-			{
-				// double null termination found, bail out
-				break;
-			}
-		}
-	}
-
-	// Not CD/DVD with FARCRY_1 label found. Give to user warning message and bail out.
-	char str[1024];
-	LoadString( hInstance,IDS_NOCD,str,sizeof(str) );
-	MessageBox( NULL,str,_T("CD Check Error"),MB_OK|MB_ICONERROR );
-	exit(1);
-}
-#else
-void CheckFarCryCD( HINSTANCE hInstance ) {};
-#endif // FARCRY_CD_CHECK_RUSSIAN
-
 ///////////////////////////////////////////////
 int APIENTRY WinMain(HINSTANCE hInstance,
                      HINSTANCE hPrevInstance,
@@ -275,7 +207,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 		}
 	}
 
-	CheckFarCryCD(hInstance);
+	// Installed game files are used directly; no optical disc is required.
 	SetMasterCDFolder();
 
 #if !defined(PS2)
