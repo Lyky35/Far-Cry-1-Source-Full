@@ -213,7 +213,11 @@ bool CServerSlotImpl::SendSecurityQuery(CStream &stm)
 //////////////////////////////////////////////////////////////////////////
 bool CServerSlotImpl::SendPunkBusterMsg(CStream &stm)
 {
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	m_ccpEndpoint.SendPunkBusterMsg(stm);
+#else
+	(void)stm;
+#endif
 	return true;
 }
 
@@ -303,11 +307,13 @@ void CServerSlotImpl::OnCCPSetup(CStream &stm)
 	// warning this is never called(look at CServerSlotImpl::Start() )
 	m_smCCPMachine.Update(SIG_SRV_SETUP,versiomatch?1:0);
 
+#if !defined(NOT_USE_ANTICHEAT)
 	// kick a player that tries to join the server, with cheats enabled
 	if ((m_nClientFlags & CLIENT_FLAGS_DEVMODE) && !GetISystem()->WasInDevMode())
 	{
 		Disconnect("@Kicked");
 	}
+#endif
 }
 
 void CServerSlotImpl::OnCCPConnectResp(CStream &stm)

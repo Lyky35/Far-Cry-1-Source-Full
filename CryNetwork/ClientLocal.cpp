@@ -58,6 +58,7 @@ void CClientLocal::Connect( const char *szIP, WORD wPort, const BYTE *pbAuthoriz
 	stAuthorizationID.Write(uiAuthorizationSize*8);
 	stAuthorizationID.WriteBits(const_cast<BYTE*>(pbAuthorizationID),uiAuthorizationSize*8);
 
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	ICVar *sv_punkbuster = GetISystem()->GetIConsole()->GetCVar("sv_punkbuster");
 	ICVar *cl_punkbuster = GetISystem()->GetIConsole()->GetCVar("cl_punkbuster");
 
@@ -69,6 +70,7 @@ void CClientLocal::Connect( const char *szIP, WORD wPort, const BYTE *pbAuthoriz
 		}
 	}
 	m_pNetwork->LockPunkbusterCVars();
+#endif
 
 	m_pServerSlot->OnCCPConnectResp(stAuthorizationID);
 }

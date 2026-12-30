@@ -152,12 +152,16 @@ void CCCPEndpoint::SendSetup()
 #if defined(WIN64) || defined(LINUX64)
 	pCCPSetup->m_nClientFlags |= CLIENT_FLAGS_64BIT;
 #endif
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	ICVar *cl_punkbuster = GetISystem()->GetIConsole()->GetCVar("cl_punkbuster");
 	if (cl_punkbuster && cl_punkbuster->GetIVal() != 0)
 		pCCPSetup->m_nClientFlags |= CLIENT_FLAGS_PUNK_BUSTER;
+#endif
 
+#if !defined(NOT_USE_ANTICHEAT)
 	if (GetISystem()->WasInDevMode())
 		pCCPSetup->m_nClientFlags |= CLIENT_FLAGS_DEVMODE;
+#endif
 
 	// Detect client OS.
 #ifdef WIN32
@@ -181,17 +185,21 @@ void CCCPEndpoint::SendConnect(CNPServerVariables &sv)
 	pCCPConnect->m_ServerVariables = sv;
 	pCCPConnect->m_cResponse = 0;
 
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	ICVar *pPunkBusterVar = GetISystem()->GetIConsole()->GetCVar("sv_punkbuster");
 	
 	if (pPunkBusterVar && pPunkBusterVar->GetIVal() != 0)
 	{
 		pCCPConnect->m_cResponse |= SV_CONN_FLAG_PUNKBUSTER; // punkbuster!
 	}
+#endif
 
+#if !defined(NOT_USE_ANTICHEAT)
 	if (GetISystem()->WasInDevMode())
 	{
 		pCCPConnect->m_cResponse |= SV_CONN_FLAG_DEVMODE;
 	}
+#endif
 
 	m_qOutgoingData.push(pCCPConnect);
 }
@@ -271,9 +279,13 @@ void CCCPEndpoint::SendSecurityResp(CStream &stm)
 //////////////////////////////////////////////////////////////////////////
 void CCCPEndpoint::SendPunkBusterMsg(CStream &stm)
 {
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	CCPPunkBusterMsg *pCCP = new CCPPunkBusterMsg;
 	pCCP->m_stmData = stm;
 	m_qOutgoingData.push(pCCP);
+#else
+	(void)stm;
+#endif
 }
 
 //////////////////////////////////////////////////////////////////////////

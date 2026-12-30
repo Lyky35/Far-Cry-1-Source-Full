@@ -18,7 +18,9 @@
 #include "ServerSlot.h"
 #include "ILog.h"
 #include "IConsole.h"
+#ifndef NOT_USE_UBICOM_SDK
 #include "NewUbisoftClient.h"								// NewUbisoftClient
+#endif
 #include <IScriptSystem.h>
 
 #if defined(_DEBUG) && !defined(LINUX)
@@ -200,9 +202,12 @@ bool CServer::Init(IServerSlotFactory *pFactory, WORD wPort, bool listen)
 
 		m_MPServerType=eMPST_LAN;
 		
+#ifndef NOT_USE_UBICOM_SDK
 		if(stricmp(sv_ServerType->GetString(),"UBI")==0)
 			m_MPServerType=eMPST_UBI;
-		else if(stricmp(sv_ServerType->GetString(),"NET")==0)
+		else
+#endif
+		if(stricmp(sv_ServerType->GetString(),"NET")==0)
 			m_MPServerType=eMPST_NET;
 
 		// if this is a lan server

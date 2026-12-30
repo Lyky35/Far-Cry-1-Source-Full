@@ -23,6 +23,7 @@
 // anti-cheat, video, and server-query integrations are disabled.
 #if defined(__MINGW32__) || defined(__MINGW64__)
     #define NOT_USE_PUNKBUSTER_SDK
+    #define NOT_USE_ANTICHEAT
     #define NOT_USE_UBICOM_SDK
     #define EXCLUDE_UBICOM_CLIENT_SDK
     #define NOT_USE_BINK_SDK

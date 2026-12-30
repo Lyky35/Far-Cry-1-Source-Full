@@ -22,7 +22,9 @@
 	#include "ScriptObjectNewUbisoftClient.h"		// CScriptObjectNewUbisoftClient
 #endif // NOT_USE_UBICOM_SDK
 
+#if !defined(NOT_USE_ANTICHEAT)
 #define ANTI_CHEATS
+#endif
 
 #include "platform.h"
 #if defined(LINUX)
@@ -236,6 +238,7 @@ void CNetwork::CreateConsoleVars()
 	m_pNetCheatProtection = m_pSystem->GetIConsole()->CreateVariable( "net_cheatprotection","0",VF_READONLY );
 	m_pNetCheatProtection->ForceSet("0");
 
+#ifndef NOT_USE_UBICOM_SDK
 	m_pSystem->GetIConsole()->CreateVariable("sv_ServerType", "LAN",0,
 		"Specifies the server connection type (next server creation, not case sensitive) 'UBI', 'LAN' or 'NET'\n"
 		"Usage: sv_ServerType UBI\n");
@@ -244,9 +247,15 @@ void CNetwork::CreateConsoleVars()
 		"Usage: sv_regserver_port portnumber\n"
 		"Default is '0' (first free).");
 	m_pSystem->GetIConsole()->CreateVariable("sv_authport","",0,
-		"Sets the local port for a CDKey authentication comunications.\n"
+		"Sets the local port for a CDKey authentication communications.\n"
 		"Usage: sv_auth_port portnumber\n"
 		"Default is '0' (first free).");
+#else
+	// Standalone builds expose only generic LAN/direct-peer server types.
+	m_pSystem->GetIConsole()->CreateVariable("sv_ServerType", "LAN",0,
+		"Specifies the server connection type (next server creation): 'LAN' or 'NET'.\n"
+		"UBI.com service integration is disabled in this build.\n");
+#endif
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -307,6 +316,7 @@ IServer *CNetwork::CreateServer(IServerSlotFactory *pFactory, WORD nPort, bool l
 	IConsole *pConsole = GetISystem()->GetIConsole();
 	assert(pConsole);
 
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	ICVar *sv_punkbuster = pConsole->GetCVar("sv_punkbuster");
 
 	if (sv_punkbuster && sv_punkbuster->GetIVal() != 0)
@@ -321,12 +331,15 @@ IServer *CNetwork::CreateServer(IServerSlotFactory *pFactory, WORD nPort, bool l
 			pConsole->ExecuteString("pb_sv_guidrelax 7", 0, 1);
 		}
 	}
+#endif
 
 #ifndef NOT_USE_UBICOM_SDK
 	m_pUbiSoftClient->Server_SetGamePort(nPort);	// set the connection to the server
 #endif // NOT_USE_UBICOM_SDK
 
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	LockPunkbusterCVars();
+#endif
 
 	return pServer;
 }

@@ -168,7 +168,11 @@ bool CClient::SendSecurityResponse(CStream &stm)
 
 bool CClient::SendPunkBusterMsg(CStream &stm)
 {
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	m_ccpEndpoint.SendPunkBusterMsg(stm);
+#else
+	(void)stm;
+#endif
 	return true;
 }
 
@@ -210,6 +214,7 @@ void CClient::OnCCPConnect(CStream &stm)
 	CCPConnect ccpConnect;
 	ccpConnect.Load(stm);
 
+#if !defined(NOT_USE_PUNKBUSTER_SDK)
 	if (ccpConnect.m_cResponse & SV_CONN_FLAG_PUNKBUSTER)
 	{
 		ICVar *cl_punkbuster = GetISystem()->GetIConsole()->GetCVar("cl_punkbuster");
@@ -221,6 +226,7 @@ void CClient::OnCCPConnect(CStream &stm)
 	}
 
 	m_pNetwork->LockPunkbusterCVars();
+#endif
 
 	GetISystem()->GetILog()->Log("CClient::OnCCPConnect");
 

@@ -14,6 +14,7 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include <algorithm>
 #include "DefenceWall.h"
 #include "Network.h"
 
