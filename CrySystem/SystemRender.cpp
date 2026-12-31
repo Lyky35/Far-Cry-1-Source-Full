@@ -789,12 +789,12 @@ void CSystem::CreateRendererVars()
 	// load renderer settings from engine.ini
 	//m_rWidth = GetIConsole()->CreateVariable("r_Width", "800", VF_DUMPTODISK);
 	//m_rHeight = GetIConsole()->CreateVariable("r_Height", "600", VF_DUMPTODISK);
-	m_rWidth = GetIConsole()->CreateVariable("r_Width", "1024", VF_DUMPTODISK,
-		"Sets the display width, in pixels. Default is 1024.\n"
-		"Usage: r_Width [800/1024]");
-	m_rHeight = GetIConsole()->CreateVariable("r_Height", "768", VF_DUMPTODISK,
-		"Sets the display height, in pixels. Default is 768.\n"
-		"Usage: r_Height [600/768]");
+	m_rWidth = GetIConsole()->CreateVariable("r_Width", "640", VF_DUMPTODISK,
+		"Sets the display width, in pixels. Default is 640.\n"
+		"Usage: r_Width [640/1024]");
+	m_rHeight = GetIConsole()->CreateVariable("r_Height", "480", VF_DUMPTODISK,
+		"Sets the display height, in pixels. Default is 480.\n"
+		"Usage: r_Height [480/768]");
 	m_rColorBits = GetIConsole()->CreateVariable("r_ColorBits", "32", VF_DUMPTODISK,
 		"Sets the color resolution, in bits per pixel. Default is 32.\n"
 		"Usage: r_ColorBits [32/24/16/8]");
@@ -805,7 +805,7 @@ void CSystem::CreateRendererVars()
 		"Usage: r_Driver Direct3D9");
 #ifdef _DEBUG
 	m_rFullscreen = GetIConsole()->CreateVariable("r_Fullscreen", "0", VF_DUMPTODISK,
-		"Toggles fullscreen mode. Default is 1 (fullscreen).\n"
+		"Toggles fullscreen mode. Default is 0 (windowed).\n"
 		"Usage: r_Fullscreen [0/1]\n"
 		"In debug mode, the display is automatically set to windowed mode.");
 	m_rDisplayInfo = GetIConsole()->CreateVariable("r_DisplayInfo", "1", VF_DUMPTODISK,
@@ -813,8 +813,8 @@ void CSystem::CreateRendererVars()
 		"Usage: r_DisplayInfo [0/1]\n"
 		"In debug mode, the information is automatically displayed.");
 #else
-	m_rFullscreen = GetIConsole()->CreateVariable("r_Fullscreen", "1", VF_DUMPTODISK,
-		"Toggles fullscreen mode. Default is 1 (fullscreen).\n"
+	m_rFullscreen = GetIConsole()->CreateVariable("r_Fullscreen", "0", VF_DUMPTODISK,
+		"Toggles fullscreen mode. Default is 0 (windowed).\n"
 		"Usage: r_Fullscreen [0/1]\n"
 		"In debug mode, the display is automatically set to windowed mode.");
 	m_rDisplayInfo = GetIConsole()->CreateVariable("r_DisplayInfo", "0", VF_DUMPTODISK,

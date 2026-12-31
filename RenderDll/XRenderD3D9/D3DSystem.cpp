@@ -1063,8 +1063,19 @@ WIN_HWND CD3D9Renderer::Init(int x,int y,int width,int height,unsigned int cbpp,
 	if (!m_CGContext)
   {
     m_CGContext = cgCreateContext();
-    assert(m_CGContext);
-    cgD3D9SetDevice(mfGetD3DDevice());
+    if (!m_CGContext)
+    {
+      iLog->Log("Failed to create the Cg shader context.\n");
+      return 0;
+    }
+    HRESULT cgDeviceResult = cgD3D9SetDevice(mfGetD3DDevice());
+    if (FAILED(cgDeviceResult))
+    {
+      iLog->Log("Failed to attach the D3D9 device to Cg (0x%08x).\n", (unsigned int)cgDeviceResult);
+      cgDestroyContext(m_CGContext);
+      m_CGContext = NULL;
+      return 0;
+    }
 #ifdef _DEBUG
     cgD3D9EnableDebugTracing(true);
 #endif

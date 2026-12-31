@@ -76,6 +76,12 @@ CD3D9Renderer::CD3D9Renderer()
   m_pd3dDevice        = NULL;
   m_hWnd              = NULL;
   m_CurrContext       = NULL;
+#if !defined(_XBOX) && !defined(WIN64)
+  // Cg context is created during renderer initialization.  Leaving this
+  // pointer indeterminate can skip cgCreateContext and crash in Cg while
+  // compiling the initial shaders.
+  m_CGContext         = NULL;
+#endif
   m_nRecurs           = 0;
   m_bFullScreen       = false;
   m_bDeviceObjectsInited = false;
