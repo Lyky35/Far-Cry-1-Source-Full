@@ -394,18 +394,56 @@ int	DebugCallStack::handleException( void *exception_pointer )
 	firstTime = false;
 	hwndException = CreateDialog( gDLLHandle,MAKEINTRESOURCE(IDD_EXCEPTION),NULL,NULL );
 	
-	if (initSymbols())
-	{
-		CryLogAlways( "<CRITICAL ERROR>" );
-		char excCode[80];
-		char excAddr[80];
-		sprintf( excAddr,"0x%04X:0x%p",pex->ContextRecord->SegCs,pex->ExceptionRecord->ExceptionAddress );
-		sprintf( excCode,"0x%08X",pex->ExceptionRecord->ExceptionCode );
-		CryLogAlways( "Exception: %s, at Address: %s",excCode,excAddr );
+	bool symbolsInitialized = initSymbols();
 
-		// Rise exception to call updateCallStack method.
+	CryLogAlways( "<CRITICAL ERROR>" );
+	char excCode[80];
+	char excAddr[80];
+	sprintf( excAddr,"0x%04X:0x%p",pex->ContextRecord->SegCs,pex->ExceptionRecord->ExceptionAddress );
+	sprintf( excCode,"0x%08X",pex->ExceptionRecord->ExceptionCode );
+	CryLogAlways( "Exception: %s, at Address: %s",excCode,excAddr );
+
+	// Rise exception to call updateCallStack method when symbols are available.
+	if (symbolsInitialized)
 		updateCallStack( exception_pointer );
 
+	// Do not depend on the exception dialog to record the useful diagnostics.
+	// A MinGW build may not be able to create the dialog, or the user may close
+	// it before its WM_INITDIALOG handler writes error.log.
+	char modulePath[MAX_PATH_LENGTH + 1];
+	HMODULE exceptionModule = NULL;
+	if (GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+	                       GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+	                       (LPCSTR)pex->ExceptionRecord->ExceptionAddress,
+	                       &exceptionModule))
+	{
+		if (GetModuleFileNameA(exceptionModule, modulePath, MAX_PATH_LENGTH))
+		{
+			modulePath[MAX_PATH_LENGTH] = '\0';
+			CryLogAlways( "Exception Module: %s", modulePath );
+		}
+		else
+		{
+			CryLogAlways( "Exception Module: <Unknown>" );
+		}
+	}
+	else
+	{
+		CryLogAlways( "Exception Module: <Unknown>" );
+	}
+
+	if (pex->ExceptionRecord->ExceptionCode == EXCEPTION_ACCESS_VIOLATION &&
+	    pex->ExceptionRecord->NumberParameters > 1)
+	{
+		CryLogAlways( "Exception Access: %s 0x%p",
+		              pex->ExceptionRecord->ExceptionInformation[0] ? "write" : "read",
+		              (void *)pex->ExceptionRecord->ExceptionInformation[1] );
+	}
+
+	dumpCallStack( m_functions );
+
+	if (symbolsInitialized)
+	{
 		//! Print exception dialog.
 		ret = PrintException( pex );
 
