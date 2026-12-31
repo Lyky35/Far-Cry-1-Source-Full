@@ -403,6 +403,22 @@ int	DebugCallStack::handleException( void *exception_pointer )
 	sprintf( excCode,"0x%08X",pex->ExceptionRecord->ExceptionCode );
 	CryLogAlways( "Exception: %s, at Address: %s",excCode,excAddr );
 
+#if defined(WIN32) && !defined(WIN64)
+	// StackWalk64 needs valid frame information.  Record the raw exception
+	// context as well so a corrupted stack can be diagnosed directly.
+	CryLogAlways( "Exception Context: EIP=0x%08X ESP=0x%08X EBP=0x%08X ESI=0x%08X EDI=0x%08X EBX=0x%08X",
+	              (DWORD)pex->ContextRecord->Eip, (DWORD)pex->ContextRecord->Esp,
+	              (DWORD)pex->ContextRecord->Ebp, (DWORD)pex->ContextRecord->Esi,
+	              (DWORD)pex->ContextRecord->Edi, (DWORD)pex->ContextRecord->Ebx );
+	const DWORD *rawStack = (const DWORD *)pex->ContextRecord->Esp;
+	if (!IsBadReadPtr(rawStack, 16 * sizeof(DWORD)))
+	{
+		CryLogAlways( "Exception Stack: %08X %08X %08X %08X %08X %08X %08X %08X",
+		              rawStack[0], rawStack[1], rawStack[2], rawStack[3],
+		              rawStack[4], rawStack[5], rawStack[6], rawStack[7] );
+	}
+#endif
+
 	// Rise exception to call updateCallStack method when symbols are available.
 	if (symbolsInitialized)
 		updateCallStack( exception_pointer );
@@ -421,6 +437,7 @@ int	DebugCallStack::handleException( void *exception_pointer )
 		{
 			modulePath[MAX_PATH_LENGTH] = '\0';
 			CryLogAlways( "Exception Module: %s", modulePath );
+			CryLogAlways( "Exception Module Base: 0x%p", (void *)exceptionModule );
 		}
 		else
 		{

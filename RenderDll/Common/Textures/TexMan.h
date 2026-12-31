@@ -384,6 +384,12 @@ struct STexPic : ITexPic
 {
   STexPic()
   {
+    // operator new() relies on allocation-wide zeroing, which is not
+    // guaranteed to be emitted by optimized MinGW builds.  Initialize the
+    // intrusive list links explicitly so recycled memory cannot leave stale
+    // pointers for Unlink() to dereference.
+    m_Next = NULL;
+    m_Prev = NULL;
     if (!m_Root.m_Next)
     {
       m_Root.m_Next = &m_Root;
