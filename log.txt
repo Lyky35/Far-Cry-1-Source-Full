@@ -1,0 +1,353 @@
+Log Started at Wednesday, December 30, 2026 18:33:06
+FileVersion: 0.0.0.0
+ProductVersion: 0.0.0.0
+
+--- CPU detection ---
+Number of system processors: 24
+Number of available processors: 24
+Processor 0:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.032420 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 1:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.040406 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 2:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.056306 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 3:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.056723 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 4:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.054482 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 5:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.058304 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 6:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.055965 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 7:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.045509 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 8:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.057657 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 9:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.054542 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 10:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.043464 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 11:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.061585 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 12:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.035147 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 13:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.038854 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 14:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.021841 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 15:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.035764 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 16:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.033287 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 17:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.029998 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 18:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.034207 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 19:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.031635 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 20:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.026366 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 21:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.030745 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 22:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.031787 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+Processor 23:
+CPU: Unknown Unknown
+Family: 15, Model: 0, Stepping: 0
+FPU: Unknown
+CPU Speed (estimated): 3700.037165 MHz
+MMX: not present
+SSE: not present
+3DNow!: not present
+Serial number not present or disabled
+
+---------------------
+OS User name: 'cyklondx'
+File System Initialization
+Stream Engine Initialization
+Script System Initialization
+Loading system configuration
+Loading system configuration
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\localized\english.pak
+ERROR: can't create the archive "c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\localized\english1.pak"=="c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\localized\english1.pak": error IO_FAILED (code 1) in New at /tmp/opencode/far-cry-1/CrySystem/ZipDirCacheFactory.cpp:38. Cannot open file in binary mode for reading, probably missing file.
+ERROR: can't create the archive "c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\localized\english2.pak"=="c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\localized\english2.pak": error IO_FAILED (code 1) in New at /tmp/opencode/far-cry-1/CrySystem/ZipDirCacheFactory.cpp:38. Cannot open file in binary mode for reading, probably missing file.
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\ccgf_cache.pak
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\effects.pak
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\music.pak
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\objects.pak
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\sounds.pak
+Opening pack file c:\users\cyklondx\downloads\farcry-mingw-x86-preview\fcdata\textures.pak
+Network initialization
+network hostname: DESKTOP-9KQ42TH
+  ip:10.0.0.66
+  ip:10.146.20.51
+Physics initialization
+MovieSystem initialization
+Renderer initialization
+System: INFO: DirectX 12.0 installed
+System: VideoCard Detected: ATI (Unknown)
+Direct3D9 driver is creating...
+Creating D3D device (Adapter format: D3DFMT_X8R8G8B8, BackBuffer format: D3DFMT_A8R8G8B8, Depth format: D3DFMT_D24S8)
+D3D Adapter: Driver name: atidx9loader32.dll
+D3D Adapter: Driver description: AMD Radeon RX 7900 XTX
+D3D Adapter: Driver version: 32.00.32029.2010
+D3D Adapter: Driver GUID: D7B71EE2-370C-11CF-237C2E0E67C2ED35
+D3D Adapter: VendorId = 4098
+D3D Adapter: DeviceId = 29772
+D3D Adapter: SubSysId = 1395857481
+D3D Adapter: Revision = 200
+D3D Detected: ATI video card
+D3D Driver: MaxTextureBlendStages   = 8
+D3D Driver: MaxSimultaneousTextures = 8
+  Using '8888' pixel texture format
+  Using 'Alpha8' pixel texture format
+  Using 'Alpha8Lum8' pixel texture format
+  Using 'V16U16' pixel texture format
+  Using 'Depth24' pixel texture format
+  Using 'BumpV8U8' pixel texture format
+  Using 'BumpQ8W8U8V8' pixel texture format
+  Using 'BumpX8L8U8V8' pixel texture format
+  Using '3Dc' pixel texture format
+  Using 'DXT1' pixel texture format
+  Using 'DXT3' pixel texture format
+  Using 'DXT5' pixel texture format
+D3D Driver: Supports trilinear texture filtering
+D3D Driver: Allowed projected textures with Env. bump mapping
+D3D Driver: Supports range-based fog
+D3D Driver: Supports eye-relative fog
+D3D Driver: Supports anisotropic filtering
+D3D Driver: Supports LOD biasing
+D3D Driver: Supports Z biasing
+D3D Driver: Supports scissor test
+D3D Driver: Supports stream offset
+D3D Driver: Supports non-power-of-2 textures
+D3D Driver: Supports D3DTOP_ADDSIGNED2X TextureOp
+D3D Driver: Supports D3DTOP_BUMPENVMAP TextureOp
+D3D Driver: Supports D3DTOP_BUMPENVMAPLUMINANCE TextureOp
+D3D Driver: Supports D3DTOP_DOTPRODUCT3 TextureOp
+D3D Driver: Supports D3DTOP_MODULATEALPHA_ADDCOLOR TextureOp
+D3D Driver: Supports D3DTOP_MODULATECOLOR_ADDALPHA TextureOp
+D3D Driver: Supports D3DTOP_ADD TextureOp
+D3D Driver: Supports MaxAnisotropy level 16
+D3D Driver: Supports Stencil shadows
+D3D Driver: Supports Two-Sided stencil
+D3D Driver: Textures (0x0)-(16384x16384), Max aspect 8192
+Apply TRILINEAR texture filtering
+ ****** D3D9 CryRender Stats ******
+ Driver description: AMD Radeon RX 7900 XTX
+ Full stats: HAL (pure hw vp): AMD Radeon RX 7900 XTX
+ Hardware acceleration: Yes
+ Full scene AA: Disabled
+ Projective EMBM: Enabled
+ Detail textures: Enabled
+ Z Buffer Locking: Enabled
+ Multitexturing: Supported (8 textures)
+ Use bumpmapping : Enabled (DOT3)
+ Use paletted textures : Disabled
+ Current Resolution: 640x480x32 Windowed
+ Maximum Resolution: 7680x4320
+ Maximum Texture size: 16384x16384 (Max Aspect: 8192)
+ Texture filtering type: TRILINEAR
+ HDR Rendering: Disabled
+ MRT Rendering: Enabled
+ Occlusion queries: Supported
+ Geometry instancing: Supported
+ NormalMaps compression: 3Dc
+ Gamma control: Hardware
+ Vertex Shaders version 3.0
+ Pixel Shaders version 3.0
+ Use Hardware Shaders for ATI R420 GPU
+ Pixel shaders usage: PS1.1 only
+ Vertex shaders usage: VS1.1 only
+ Shadow maps type: Mixed Depth/2D maps
+ Stencil shadows type: Two sided
+ Lighting quality: High
+ *****************************************
+
+Init Shaders
+<CRITICAL ERROR>
+Exception: 0xC0000005, at Address: 0x0023:0x6acfac94
