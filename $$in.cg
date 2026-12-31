@@ -1,0 +1,34 @@
+# define _VS
+
+         
+        struct appin                                          
+        {                                                     
+          float4 Position  : POSITION;                        
+           
+          float3 Tangent   : TEXCOORD2;                       
+          float3 Binormal  : TEXCOORD3;                       
+          float3 TNormal   : BLENDWEIGHT;                                          
+                                          
+        };                                                    
+ 
+         
+        struct vertout                                        
+        {                                                     
+          float4 HPosition  : POSITION;                       
+          float4 Tex0       : TEXCOORD0;                      
+        };                                                    
+ 
+      vertout main(appin IN,  uniform float4x4 ModelViewProj : register(c0) , uniform float4 Offset , uniform float4 g_VSCONST_0_025_05_1 : register(c28))
+{
+  vertout OUT = (vertout)0;
+ 
+      float4 vPos = IN.Position; 
+      OUT.HPosition = mul(ModelViewProj, vPos); 
+    
+        vPos.xyz = vPos.xyz + IN.TNormal.xyz*Offset.x;
+        OUT.HPosition = mul(ModelViewProj, vPos);
+        float fZ = dot(ModelViewProj._31_32_33_34, vPos);
+        float fW = dot(ModelViewProj._41_42_43_44, vPos);
+        OUT.Tex0.xy = fZ / fW;
+      return OUT;
+}
